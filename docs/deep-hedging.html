@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deep Hedging · QF Slides</title>
+<meta name="description" content="Topics in Quantitative Finance, Summer 2025. Deep Hedging. 交易成本、风险度量与离散时间对冲策略。">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('qf-theme')||'light'}catch{}</script>
+<script>window.MathJax={options:{enableMenu:false,ignoreHtmlClass:"no-tex",processHtmlClass:"math"},startup:{typeset:false},chtml:{scale:1.02}};</script>
+ <script defer src="assets/mathjax/tex-chtml-full.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/delta-lab.css">
+<script defer src="assets/delta-lab.js"></script>
+<link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body class="reader" data-index="7" data-root="">
+<a href="#main" class="skip">Skip to content</a>
+<div class="atmosphere" aria-hidden="true"></div>
+<header class="top shell">
+ <div class="bar glass">
+  <button type="button" class="iconbtn toc-toggle" title="Contents" aria-label="Contents" aria-controls="toc" aria-expanded="false"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 9h1m-1 3h1"/></svg></button><a class="brand" href="index.html"><img src="assets/mark.svg" width="41" height="36" alt="">QF Slides</a><span class="crumb">Supplement</span>
+  <div class="tools">
+   <button type="button" class="search-trigger" aria-label="Search lectures" aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.55"/><path d="m16.3 16.3 4.7 4.7"/></svg><span>Search lectures</span><kbd>⌘ K</kbd></button>
+   <span class="rule"></span>
+   <button type="button" class="theme iconbtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.98 13.03A9 9 0 0 1 10.97 3.02 9.05 9.05 0 1 0 20.98 13.03Z"/></svg><svg aria-hidden="true" class="icon i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.41 1.41m11.18 11.18L19 19M5 19l1.41-1.41M17.59 6.41 19 5"/></svg></button>
+   <a class="iconbtn repo" target="_blank" rel="noopener noreferrer" aria-label="Original GitHub repository" title="Original GitHub repository" href="https://github.com/vectorpikachu/qf-slides"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7C5.67.7.55 5.84.55 12.18c0 5.05 3.28 9.34 7.83 10.85.57.11.78-.25.78-.55v-2.14c-3.18.7-3.86-1.35-3.86-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.22c.97 0 1.94.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.4-2.67 5.36-5.22 5.65.41.36.78 1.05.78 2.12v3.16c0 .31.2.67.79.55a11.45 11.45 0 0 0 7.82-10.85C23.46 5.84 18.33.7 12 .7Z"/></svg></a>
+  </div>
+ </div>
+</header>
+<div class="progress"></div>
+ <main class="shell layout" id="main">
+ <aside class="toc glass" id="toc"><div class="toc-title"><a href="index.html#lectures"><svg aria-hidden="true" class="icon i-grid" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.65"/><rect x="3" y="14" width="7" height="7" rx="1.65"/><rect x="14" y="3" width="7" height="7" rx="1.65"/><rect x="14" y="14" width="7" height="7" rx="1.65"/></svg>All lectures</a><button type="button" aria-label="Close contents" class="close-toc iconbtn"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+ <a class="toc-head" href="#main">Deep Hedging</a>
+ <nav aria-label="Contents" lang="zh-Hans"><a href="#deep-hedging">终端损益与交易成本</a><a href="#risk-objective">风险度量与无差异价格</a><a href="#machine-learning-notation">策略参数化与训练目标</a><a href="#paper-evidence">原论文的数值结果</a><a href="#experiment-design">独立实验的市场设定</a><a href="#empirical-results">成交额与样本外风险</a><a href="#volatility-mismatch">波动率设定偏差与估计局限</a><a href="#quarto-bibliography">参考文献</a></nav>
+ </aside><button type="button" class="veil" aria-label="Dismiss contents" tabindex="-1"></button>
+ <article class="page glass">
+ <header class="paper-title c8" id="深度对冲-deep-hedging">
+  <div class="paper-actions"><span class="eyebrow">Supplement</span>
+  <a class="smallpill" href="notebooks/deep-hedging.ipynb" title="Download the updated notebook" download><svg aria-hidden="true" class="icon i-download" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Notebook</a>
+  <button type="button" class="save iconbtn" data-save="7" aria-label="Save Deep Hedging" aria-pressed="false" title="Save lecture"><svg aria-hidden="true" class="icon i-bookmark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5A2 2 0 0 1 7.5 3h9a2 2 0 0 1 2 2v16l-6.5-4.25L5.5 21Z"/></svg></button></div>
+  <h1>深度对冲 <span lang="en">Deep Hedging</span></h1>
+  <div class="meta"><span>Summer 2025</span><i></i><span>Quantitative Finance</span></div>
+ </header>
+ <div id="quarto-document-content" class="prose dh-lesson">
+<section class="level1" lang="zh-Hans">
+<p class="dh-lead">深度对冲（<em>deep hedging</em>）用神经网络表示动态交易策略，以对冲组合的终端风险为优化目标。在存在比例交易成本的市场中，调仓幅度同时影响风险敞口和交易费用。因此，即使标的价格与剩余期限相同，最优持仓也可能随原有持仓而变化。</p>
+<p>本节先介绍离散时间下的风险最小化问题，再以欧式看涨期权为例，比较神经网络策略与逐日 Delta 对冲的成交额、损益分布和尾部损失。</p>
+<section class="level2" id="deep-hedging"><h2>终端损益与交易成本</h2>
+<p>设交易时点为 <span class="math inline">\(0=t_0&lt;t_1&lt;\cdots&lt;t_n=T\)</span>。以下各项均以贴现价值计量。设 <span class="math inline">\(S_k\in\mathbb R^d\)</span> 为 <span class="math inline">\(d\)</span> 种对冲工具在 <span class="math inline">\(t_k\)</span> 时的价格向量，<span class="math inline">\(\mathcal F_k\)</span> 为当时可获得的信息。策略 <span class="math inline">\(\delta_k\)</span> 对 <span class="math inline">\(\mathcal F_k\)</span> 可测，表示从 <span class="math inline">\(t_k\)</span> 持有至 <span class="math inline">\(t_{k+1}\)</span> 的资产数量。设初始持仓 <span class="math inline">\(\delta_{-1}=0\)</span>。</p>
+<p>卖方收取权利金 <span class="math inline">\(p\)</span>，并于到期日支付 <span class="math inline">\(Z\)</span>。在自融资条件下，组合的终端损益为</p>
+<span class="math display">\[\begin{aligned}
+Y_T^\delta &amp;= p-Z+G_T^\delta-C_T^\delta,\\
+G_T^\delta &amp;= \sum_{k=0}^{n-1}\delta_k^\top(S_{k+1}-S_k).
+\end{aligned}\]</span>
+<p>对单一股票，若每次按成交金额收取比例费用 <span class="math inline">\(\varepsilon\)</span>，到期持仓按市价计值且不再收取平仓费，则</p>
+<span class="math display">\[C_T^\delta=\varepsilon\sum_{k=0}^{n-1} S_k |\delta_k-\delta_{k-1}|.\]</span>
+<p>收益项取决于持仓水平，费用项取决于持仓变化。若 <span class="math inline">\(S_k=100\)</span>，费率为 10 个基点（0.1%），将持仓从 0.2 股调至 0.5 股的费用为 0.03。若原持仓为 0.5 股，则维持相同头寸的费用为零。一般成本函数与可行策略的定义见<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=4">原论文第 2 节</a>。</p>
+</section>
+<section class="level2" id="risk-objective"><h2>风险度量与无差异价格</h2>
+<p>令 <span class="math inline">\(\mathcal H\)</span> 为满足交易约束的策略集合，<span class="math inline">\(\rho\)</span> 为作用于终端损益的凸风险度量。对给定头寸 <span class="math inline">\(X\)</span>，定义最小剩余风险</p>
+<span class="math display">\[\pi(X)=\inf_{\delta\in\mathcal H}\rho\!\left(X+G_T^\delta-C_T^\delta\right).\]</span>
+<p>若 <span class="math inline">\(\rho(Y+m)=\rho(Y)-m\)</span> 对确定现金额 <span class="math inline">\(m\)</span> 成立，则卖出合约后的最小风险为 <span class="math inline">\(\pi(-Z)-p\)</span>。令其等于未卖出合约时的最小风险 <span class="math inline">\(\pi(0)\)</span>，得到卖方的<em>无差异价格</em>（<em>indifference price</em>）</p>
+<span class="math display">\[p(Z)=\pi(-Z)-\pi(0).\]</span>
+<p>减去 <span class="math inline">\(\pi(0)\)</span> 的原因是，交易者在未承接该合约时也可以使用同一组工具进行交易。比较两种状态时，应分别优化各自的交易策略。参见<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=8">原论文式（3.1）与式（3.2）</a>。</p>
+<h3>尾部平均损失与熵风险</h3>
+<p>令 <span class="math inline">\(L=-Y\)</span> 表示损失。在置信水平 <span class="math inline">\(\alpha\)</span> 下，尾部平均损失（<em>Expected Shortfall</em>，ES）可写为</p>
+<span class="math display">\[\operatorname{ES}_{\alpha}(L)=\inf_{w\in\mathbb R}\left\{w+\frac{\mathbb E[(L-w)^+]}{1-\alpha}\right\}.\]</span>
+<p>在 10 万条等权路径上，95% ES 是损失最大的 5,000 条路径的平均损失。熵风险度量则通过指数函数增加大额亏损的权重。设风险厌恶系数 <span class="math inline">\(\lambda&gt;0\)</span>，在相应期望有限时有</p>
+<span class="math display">\[\rho_\lambda(Y)=\lambda^{-1}\log\mathbb E\!\left[e^{-\lambda Y}\right].\]</span>
+<p>两种度量均可用优化确定性等价（OCE）表示。采用 ES 时，阈值 <span class="math inline">\(w\)</span> 可以和策略参数一起优化。采用熵风险时，可以直接对路径损益构造目标函数。风险度量的选择会改变不同损益分布之间的排序。</p>
+</section>
+<section class="level2" id="machine-learning-notation"><h2>策略参数化与训练目标</h2>
+<p>令 <span class="math inline">\(I_k\)</span> 表示截至 <span class="math inline">\(t_k\)</span> 可观测的市场特征。若交易成本取决于持仓变化，可以将上期持仓一并输入网络，得到递推形式</p>
+<span class="math display">\[\delta_k=F_{\theta,k}(I_k,\delta_{k-1}).\]</span>
+<p>给定一条模拟路径，依次计算各期持仓、交易费用及终端损益。对包含 <span class="math inline">\(M\)</span> 条等权路径的样本，经验熵风险为</p>
+<span class="math display">\[\widehat\rho_\lambda(\theta)=\frac{1}{\lambda}\log\!\left(\frac{1}{M}\sum_{j=1}^M e^{-\lambda Y_T^{\theta,j}}\right).\]</span>
+<p>训练通过对上述损益函数求导来更新参数。理论 Delta 不参与监督训练。权利金对所有策略相同时，现金平移性质保证其不改变最优参数。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=13">Bühler 等（2018），命题 4.9</a>在有限情景空间和相应的逼近条件下证明，随着网络策略类逐步扩大，受限优化问题的最优值收敛到原问题的最优值。该结果讨论的是函数类的逼近能力。固定网络的优化误差和样本外误差仍需单独评估。</p>
+</section>
+<section class="level2" id="paper-evidence"><h2>原论文的数值结果</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=21">原论文第 5.2 节</a>在风险中性的 Heston 模型下模拟价格路径，以股票和同到期日的方差互换为对冲工具。在零费用条件下，作者比较了按不同 ES 水平训练的策略。为排除初始权利金差异的影响，图 7 对各策略采用相同的风险中性价格。</p>
+<div class="table-scroll" tabindex="0"><table><caption>Heston 模型下不同训练目标对应的样本外损失</caption><thead><tr><th scope="col">训练目标</th><th scope="col">平均损失</th><th scope="col">测试集 50% ES</th><th scope="col">测试集 99% ES</th></tr></thead><tbody><tr><th scope="row">50% ES</th><td>0.1514</td><td>0.2531</td><td>2.3631</td></tr><tr><th scope="row">99% ES</th><td>0.2635</td><td>0.5270</td><td>1.8034</td></tr></tbody></table></div>
+<p>数据取自<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=26">原论文图 7 附表</a>。训练目标从 50% ES 改为 99% ES 后，测试集的 99% ES 从 2.3631 降至 1.8034，平均损失从 0.1514 升至 0.2635。对极端亏损赋予较高权重，可能伴随平均损失的增加。</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=28">原论文第 5.3 节</a>进一步讨论比例费率与无差异价格增量的关系。作者以连续交易下的无摩擦价格为参照，在双对数坐标中考察小费率情形。Black–Scholes 实验的直线斜率预先固定为 <span class="math inline">\(2/3\)</span>，只拟合截距。Heston 实验允许斜率自由变化，最小二乘估计为 0.71。这两个数值的统计含义不同。</p>
+</section>
+<section class="level2" id="experiment-design"><h2>独立实验的市场设定</h2>
+<p>以下实验单独考察比例交易成本和波动率设定偏差。合约参数、<a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/blob/b4c570a25f7134950579db37cc2cfe74ba4895ff/deep_hedging/deep_hedging.py#L133-L197">交易成本的计算</a>和<a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/blob/b4c570a25f7134950579db37cc2cfe74ba4895ff/loss_metrics/entropy.py#L4-L8">经验熵风险的定义</a>沿用 <a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/blob/b4c570a25f7134950579db37cc2cfe74ba4895ff/colab/deep_hedging_colab.ipynb">Tam（2021）</a> 的设定。本节采用独立编写的 PyTorch 程序，重新设定网络结构、训练日程和测试样本。</p>
+<p>卖出一份 30 天期欧式看涨期权，<span class="math inline">\(Z=(S_T-K)^+\)</span>，<span class="math inline">\(S_0=K=100\)</span>。利率与股息率均为零，按日调仓，<span class="math inline">\(\Delta t=1/365\)</span>。股票价格按几何布朗运动的精确离散形式模拟，其中 <span class="math inline">\(\xi_k\)</span> 为独立标准正态变量。</p>
+<span class="math display">\[S_{k+1}=S_k\exp\!\left(-\tfrac12\sigma^2\Delta t+\sigma\sqrt{\Delta t}\,\xi_{k+1}\right).\]</span>
+<h3>基准策略</h3>
+<p>基准策略采用 <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1086/260062">Black 与 Scholes（1973）</a> 的看涨期权 Delta。设 <span class="math inline">\(\tau_k=(30-k)/365\)</span> 为剩余年限，<span class="math inline">\(\sigma_0=20\%\)</span> 为定价波动率，<span class="math inline">\(\Phi\)</span> 为标准正态分布函数，则</p>
+<span class="math display">\[\Delta_k^{\rm BS}=\Phi\!\left(\frac{\log(S_k/K)+\frac12\sigma_0^2\tau_k}{\sigma_0\sqrt{\tau_k}}\right).\]</span>
+<p>下图在相同价格区间上给出三个交易日的理论 Delta。第 1、15、29 天分别对应 29、15、1 天的剩余期限。临近到期时，Delta 对股价的敏感度在行权价附近上升。</p>
+<div class="delta-lab" lang="zh-CN" role="group" aria-label="Black–Scholes 看涨期权 Delta">
+  <label class="dl-price">
+    <span>标的价格 S</span>
+    <span class="dl-value" aria-hidden="true">102.0</span>
+    <input type="range" min="85" max="115" step="0.1" value="102" aria-label="标的价格 S">
+  </label>
+  <svg class="dl-chart" role="img" aria-label="第 1、15、29 天的看涨期权 Delta 曲线。横轴为标的价格 S，纵轴为 Delta。越接近到期日，曲线在行权价 100 附近越陡。"></svg>
+  <div class="dl-legend" aria-live="polite" aria-atomic="true">
+    <span class="dl-one"><span>第 1 天</span><b>0.6478</b></span>
+    <span class="dl-mid"><span>第 15 天</span><b>0.6945</b></span>
+    <span class="dl-end"><span>第 29 天</span><b>0.9711</b></span>
+  </div>
+</div>
+
+<h3>网络策略与样本划分</h3>
+<p>网络输入为标准化对数价内程度 <span class="math inline">\(\log(S_k/K)/(\sigma_0\sqrt{\tau_k})\)</span>、相对剩余期限 <span class="math inline">\(\tau_k/T\)</span> 和上期持仓 <span class="math inline">\(\delta_{k-1}\)</span>。隐藏层含 16 个双曲正切单元。输出层用 sigmoid 函数将持仓限制在 0 至 1 股之间。各交易日共享 81 个待估参数。</p>
+<p>训练波动率为 20%，风险厌恶系数 <span class="math inline">\(\lambda=1\)</span>。费率分别取 0 和 10 个基点。每种费率使用三个随机种子（17、41、73）独立训练。每次训练用 Adam 更新 1,200 步，每步生成 512 条新路径。</p>
+<p>样本外测试使用独立的 10 万组标准正态增量，随机种子为 20251228。分别按 20% 和 22% 的年化波动率生成测试路径。每个情形中，两种策略使用相同路径，初始权利金均为 2.28715。改变测试波动率时，定价波动率、特征变换和已训练参数均保持不变。</p>
+</section>
+<section class="level2" id="empirical-results"><h2>成交额与样本外风险</h2>
+<p>表中 BS 表示逐日 Delta 对冲，NN 表示神经网络策略。成交额为单份合约整个存续期内的累计交易金额，包含初始建仓。各项指标先在测试路径上计算，再对三个网络的结果取算术平均。损益已扣除交易费用。</p>
+<div class="table-scroll" tabindex="0"><table><caption>测试波动率为 20% 时的样本外结果</caption><thead><tr><th scope="col">费率与策略</th><th scope="col">成交额</th><th scope="col">平均损益</th><th scope="col">标准差</th><th scope="col">熵风险</th><th scope="col">95% ES</th></tr></thead><tbody><tr><th scope="row">0 bp · BS</th><td>222.32</td><td>−0.0014</td><td>0.3600</td><td>0.0697</td><td>0.8408</td></tr><tr><th scope="row">0 bp · NN</th><td>218.24</td><td>−0.0014</td><td>0.3669</td><td>0.0708</td><td>0.8142</td></tr><tr><th scope="row">10 bp · BS</th><td>222.32</td><td>−0.2237</td><td>0.3753</td><td>0.3007</td><td>1.1444</td></tr><tr><th scope="row">10 bp · NN</th><td>173.78</td><td>−0.1755</td><td>0.4165</td><td>0.2638</td><td>1.0640</td></tr></tbody></table></div>
+<p>零费率下，网络策略与基准策略的经验熵风险分别为 0.0708 和 0.0697，差值约为 0.0010。网络策略的 95% ES 略低，但损益标准差略高。</p>
+<p>费率为 10 个基点时，网络策略的平均成交额比基准低 21.83%，平均交易费用相应减少 0.0485。两种策略的平均损益相差 0.0482，主要来自交易费用的差异。网络策略的经验熵风险从基准的 0.3007 降至 0.2638，损益标准差则从 0.3753 升至 0.4165。</p>
+<h3>前期持仓对调仓的影响</h3>
+<p>固定第 29 天的股价及剩余期限，分别将前期持仓设为 0.2 和 0.8 股。下图展示三个网络输出的平均值。虚线为理论 Delta。每条曲线均在给定前期持仓下计算，未按实际路径出现的频率加权。</p>
+<figure class="dh-group"><div class="dh-images">
+<img alt="零费率下的条件持仓曲线" src="assets/figures/policy-zero.png" decoding="async">
+<img alt="费率为 10 个基点时的条件持仓曲线" src="assets/figures/policy-ten.png" decoding="async">
+</div><figcaption>独立实验的第 29 天持仓截面。蓝线和紫线分别对应 0.2 股和 0.8 股的前期持仓。</figcaption></figure>
+<p>当股价等于行权价时，零费率网络给出的平均目标持仓分别为 0.5069 和 0.5023 股。费率升至 10 个基点后，对应数值为 0.4107 和 0.5938 股。两组结果表明，在这一给定状态下，计入费用的网络对原有持仓的调整幅度较小。</p>
+</section>
+<section class="level2" id="volatility-mismatch"><h2>波动率设定偏差与估计局限</h2>
+<div class="table-scroll" tabindex="0"><table><caption>测试波动率为 22% 时的样本外结果</caption><thead><tr><th scope="col">费率与策略</th><th scope="col">成交额</th><th scope="col">平均损益</th><th scope="col">标准差</th><th scope="col">熵风险</th><th scope="col">95% ES</th></tr></thead><tbody><tr><th scope="row">0 bp · BS</th><td>230.26</td><td>−0.2302</td><td>0.4065</td><td>0.3239</td><td>1.2575</td></tr><tr><th scope="row">0 bp · NN</th><td>225.74</td><td>−0.2303</td><td>0.4039</td><td>0.3198</td><td>1.2091</td></tr><tr><th scope="row">10 bp · BS</th><td>230.26</td><td>−0.4605</td><td>0.4353</td><td>0.5715</td><td>1.5869</td></tr><tr><th scope="row">10 bp · NN</th><td>179.55</td><td>−0.4101</td><td>0.4446</td><td>0.5149</td><td>1.4198</td></tr></tbody></table></div>
+<p>测试波动率从 20% 升至 22% 后，两种策略在零费率下的平均损益均降至约 −0.230。零漂移下，可预测且有界的持仓产生的期望交易收益为零。波动率上升增加了看涨期权的期望支付，而实验中的初始权利金保持不变。因此，平均损益下降不能单独归因于持仓预测误差。</p>
+<p>费率为 10 个基点时，网络策略的样本熵风险比基准低 0.0566。三次训练对应的差值在 −0.0569 至 −0.0561 之间。该范围只描述改变训练种子后的结果，未涵盖市场模型变化所带来的不确定性。</p>
+<p><strong>有限样本的限制。</strong> 未截断的对数正态分布不存在有限的正指数矩。若最后一次调仓后持股严格少于一股，股价大幅上升时，看涨期权卖方的损失仍随终值线性增长。在这一设定下，总体熵风险可能发散。因此，表中熵风险只描述给定的有限测试样本，不能据此推断总体风险有限或策略在其他市场条件下仍保持相同排序。</p>
+<div class="study-downloads"><a class="smallpill" download href="experiments/deep-hedging.zip">下载实验代码、参数与数据</a><a class="smallpill" download href="experiments/metrics.csv">逐次结果 CSV</a></div>
+</section>
+<section class="level2" id="quarto-bibliography"><h2>参考文献</h2>
+<ol id="refs" lang="en" role="list">
+<li id="ref-blackScholes">Black, F., &amp; Scholes, M. (1973). The pricing of options and corporate liabilities. <em>Journal of Political Economy, 81</em>(3), 637–654. <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1086/260062">https://doi.org/10.1086/260062</a></li>
+<li id="ref-buehlerDeepHedging">Bühler, H., Gonon, L., Teichmann, J., &amp; Wood, B. (2018). <em>Deep hedging</em>. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1802.03042v1">arXiv:1802.03042v1</a>.</li>
+<li id="ref-buehlerDeepHedgingHedging">Tam, Y. M. (2021). <em>Deep hedging demo: Pricing derivatives using machine learning</em> (Version <a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/tree/b4c570a25f7134950579db37cc2cfe74ba4895ff">b4c570a</a>) [Computer software]. GitHub.</li>
+</ol>
+</section></section></div>
+ <nav class="pager" aria-label="Adjacent lectures"><a href="NSD_Lec07-MathInAMM_Summer2025.html"><span>Previous</span>Math in AMM</a><a href="index.html#lectures"><span>Course</span>All lectures</a></nav>
+ </article></main>
+ <dialog class="zoom" aria-label="Enlarged figure"><button type="button" class="iconbtn" aria-label="Close enlarged figure"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button><img alt=""></dialog>
+<footer class="foot shell"><span>Topics in Quantitative Finance</span><span>Summer 2025</span></footer>
+<dialog id="search" class="glass" aria-label="Search lectures">
+ <form class="searchline" method="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.55"/><path d="m16.3 16.3 4.7 4.7"/></svg><input type="search" name="query" placeholder="Search lectures, topics and code" aria-label="Search lectures, topics and code" autocomplete="off" spellcheck="false"><button type="submit" class="iconbtn" aria-label="Close search"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
+ <div class="results" aria-live="polite"></div>
+</dialog>
+<div role="status" id="toast"></div>
+</body>
+</html>

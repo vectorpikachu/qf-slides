@@ -1,153 +1,691 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Deep Hedging · QF Slides</title>
-<meta name="description" content="Topics in Quantitative Finance, Summer 2025. Deep Hedging. 交易成本、风险度量与离散时间对冲策略。">
-<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('qf-theme')||'light'}catch{}</script>
-<script>window.MathJax={options:{enableMenu:false,ignoreHtmlClass:"no-tex",processHtmlClass:"math"},startup:{typeset:false},chtml:{scale:1.02}};</script>
- <script defer src="assets/mathjax/tex-chtml-full.js"></script>
-<script defer src="assets/catalog.js"></script>
-<script defer src="assets/site.js"></script>
-<link rel="stylesheet" href="assets/delta-lab.css">
-<script defer src="assets/delta-lab.js"></script>
-<link rel="stylesheet" href="assets/lesson.css">
-</head>
-<body class="reader" data-index="7" data-root="">
-<a href="#main" class="skip">Skip to content</a>
-<div class="atmosphere" aria-hidden="true"></div>
-<header class="top shell">
- <div class="bar glass">
-  <button type="button" class="iconbtn toc-toggle" title="Contents" aria-label="Contents" aria-controls="toc" aria-expanded="false"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 9h1m-1 3h1"/></svg></button><a class="brand" href="index.html"><img src="assets/mark.svg" width="41" height="36" alt="">QF Slides</a><span class="crumb">Supplement</span>
-  <div class="tools">
-   <button type="button" class="search-trigger" aria-label="Search lectures" aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.55"/><path d="m16.3 16.3 4.7 4.7"/></svg><span>Search lectures</span><kbd>⌘ K</kbd></button>
-   <span class="rule"></span>
-   <button type="button" class="theme iconbtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.98 13.03A9 9 0 0 1 10.97 3.02 9.05 9.05 0 1 0 20.98 13.03Z"/></svg><svg aria-hidden="true" class="icon i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.41 1.41m11.18 11.18L19 19M5 19l1.41-1.41M17.59 6.41 19 5"/></svg></button>
-   <a class="iconbtn repo" target="_blank" rel="noopener noreferrer" aria-label="Original GitHub repository" title="Original GitHub repository" href="https://github.com/vectorpikachu/qf-slides"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7C5.67.7.55 5.84.55 12.18c0 5.05 3.28 9.34 7.83 10.85.57.11.78-.25.78-.55v-2.14c-3.18.7-3.86-1.35-3.86-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.22c.97 0 1.94.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.4-2.67 5.36-5.22 5.65.41.36.78 1.05.78 2.12v3.16c0 .31.2.67.79.55a11.45 11.45 0 0 0 7.82-10.85C23.46 5.84 18.33.7 12 .7Z"/></svg></a>
-  </div>
- </div>
-</header>
-<div class="progress"></div>
- <main class="shell layout" id="main">
- <aside class="toc glass" id="toc"><div class="toc-title"><a href="index.html#lectures"><svg aria-hidden="true" class="icon i-grid" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.65"/><rect x="3" y="14" width="7" height="7" rx="1.65"/><rect x="14" y="3" width="7" height="7" rx="1.65"/><rect x="14" y="14" width="7" height="7" rx="1.65"/></svg>All lectures</a><button type="button" aria-label="Close contents" class="close-toc iconbtn"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
- <a class="toc-head" href="#main">Deep Hedging</a>
- <nav aria-label="Contents" lang="zh-Hans"><a href="#deep-hedging">终端损益与交易成本</a><a href="#risk-objective">风险度量与无差异价格</a><a href="#machine-learning-notation">策略参数化与训练目标</a><a href="#paper-evidence">原论文的数值结果</a><a href="#experiment-design">独立实验的市场设定</a><a href="#empirical-results">成交额与样本外风险</a><a href="#volatility-mismatch">波动率设定偏差与估计局限</a><a href="#quarto-bibliography">参考文献</a></nav>
- </aside><button type="button" class="veil" aria-label="Dismiss contents" tabindex="-1"></button>
- <article class="page glass">
- <header class="paper-title c8" id="深度对冲-deep-hedging">
-  <div class="paper-actions"><span class="eyebrow">Supplement</span>
-  <a class="smallpill" href="notebooks/deep-hedging.ipynb" title="Download the updated notebook" download><svg aria-hidden="true" class="icon i-download" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Notebook</a>
-  <button type="button" class="save iconbtn" data-save="7" aria-label="Save Deep Hedging" aria-pressed="false" title="Save lecture"><svg aria-hidden="true" class="icon i-bookmark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5A2 2 0 0 1 7.5 3h9a2 2 0 0 1 2 2v16l-6.5-4.25L5.5 21Z"/></svg></button></div>
-  <h1>深度对冲 <span lang="en">Deep Hedging</span></h1>
-  <div class="meta"><span>Summer 2025</span><i></i><span>Quantitative Finance</span></div>
- </header>
- <div id="quarto-document-content" class="prose dh-lesson">
-<section class="level1" lang="zh-Hans">
-<p class="dh-lead">深度对冲（<em>deep hedging</em>）用神经网络表示动态交易策略，以对冲组合的终端风险为优化目标。在存在比例交易成本的市场中，调仓幅度同时影响风险敞口和交易费用。因此，即使标的价格与剩余期限相同，最优持仓也可能随原有持仓而变化。</p>
-<p>本节先介绍离散时间下的风险最小化问题，再以欧式看涨期权为例，比较神经网络策略与逐日 Delta 对冲的成交额、损益分布和尾部损失。</p>
-<section class="level2" id="deep-hedging"><h2>终端损益与交易成本</h2>
-<p>设交易时点为 <span class="math inline">\(0=t_0&lt;t_1&lt;\cdots&lt;t_n=T\)</span>。以下各项均以贴现价值计量。设 <span class="math inline">\(S_k\in\mathbb R^d\)</span> 为 <span class="math inline">\(d\)</span> 种对冲工具在 <span class="math inline">\(t_k\)</span> 时的价格向量，<span class="math inline">\(\mathcal F_k\)</span> 为当时可获得的信息。策略 <span class="math inline">\(\delta_k\)</span> 对 <span class="math inline">\(\mathcal F_k\)</span> 可测，表示从 <span class="math inline">\(t_k\)</span> 持有至 <span class="math inline">\(t_{k+1}\)</span> 的资产数量。设初始持仓 <span class="math inline">\(\delta_{-1}=0\)</span>。</p>
-<p>卖方收取权利金 <span class="math inline">\(p\)</span>，并于到期日支付 <span class="math inline">\(Z\)</span>。在自融资条件下，组合的终端损益为</p>
-<span class="math display">\[\begin{aligned}
-Y_T^\delta &amp;= p-Z+G_T^\delta-C_T^\delta,\\
-G_T^\delta &amp;= \sum_{k=0}^{n-1}\delta_k^\top(S_{k+1}-S_k).
-\end{aligned}\]</span>
-<p>对单一股票，若每次按成交金额收取比例费用 <span class="math inline">\(\varepsilon\)</span>，到期持仓按市价计值且不再收取平仓费，则</p>
-<span class="math display">\[C_T^\delta=\varepsilon\sum_{k=0}^{n-1} S_k |\delta_k-\delta_{k-1}|.\]</span>
-<p>收益项取决于持仓水平，费用项取决于持仓变化。若 <span class="math inline">\(S_k=100\)</span>，费率为 10 个基点（0.1%），将持仓从 0.2 股调至 0.5 股的费用为 0.03。若原持仓为 0.5 股，则维持相同头寸的费用为零。一般成本函数与可行策略的定义见<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=4">原论文第 2 节</a>。</p>
-</section>
-<section class="level2" id="risk-objective"><h2>风险度量与无差异价格</h2>
-<p>令 <span class="math inline">\(\mathcal H\)</span> 为满足交易约束的策略集合，<span class="math inline">\(\rho\)</span> 为作用于终端损益的凸风险度量。对给定头寸 <span class="math inline">\(X\)</span>，定义最小剩余风险</p>
-<span class="math display">\[\pi(X)=\inf_{\delta\in\mathcal H}\rho\!\left(X+G_T^\delta-C_T^\delta\right).\]</span>
-<p>若 <span class="math inline">\(\rho(Y+m)=\rho(Y)-m\)</span> 对确定现金额 <span class="math inline">\(m\)</span> 成立，则卖出合约后的最小风险为 <span class="math inline">\(\pi(-Z)-p\)</span>。令其等于未卖出合约时的最小风险 <span class="math inline">\(\pi(0)\)</span>，得到卖方的<em>无差异价格</em>（<em>indifference price</em>）</p>
-<span class="math display">\[p(Z)=\pi(-Z)-\pi(0).\]</span>
-<p>减去 <span class="math inline">\(\pi(0)\)</span> 的原因是，交易者在未承接该合约时也可以使用同一组工具进行交易。比较两种状态时，应分别优化各自的交易策略。参见<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=8">原论文式（3.1）与式（3.2）</a>。</p>
-<h3>尾部平均损失与熵风险</h3>
-<p>令 <span class="math inline">\(L=-Y\)</span> 表示损失。在置信水平 <span class="math inline">\(\alpha\)</span> 下，尾部平均损失（<em>Expected Shortfall</em>，ES）可写为</p>
-<span class="math display">\[\operatorname{ES}_{\alpha}(L)=\inf_{w\in\mathbb R}\left\{w+\frac{\mathbb E[(L-w)^+]}{1-\alpha}\right\}.\]</span>
-<p>在 10 万条等权路径上，95% ES 是损失最大的 5,000 条路径的平均损失。熵风险度量则通过指数函数增加大额亏损的权重。设风险厌恶系数 <span class="math inline">\(\lambda&gt;0\)</span>，在相应期望有限时有</p>
-<span class="math display">\[\rho_\lambda(Y)=\lambda^{-1}\log\mathbb E\!\left[e^{-\lambda Y}\right].\]</span>
-<p>两种度量均可用优化确定性等价（OCE）表示。采用 ES 时，阈值 <span class="math inline">\(w\)</span> 可以和策略参数一起优化。采用熵风险时，可以直接对路径损益构造目标函数。风险度量的选择会改变不同损益分布之间的排序。</p>
-</section>
-<section class="level2" id="machine-learning-notation"><h2>策略参数化与训练目标</h2>
-<p>令 <span class="math inline">\(I_k\)</span> 表示截至 <span class="math inline">\(t_k\)</span> 可观测的市场特征。若交易成本取决于持仓变化，可以将上期持仓一并输入网络，得到递推形式</p>
-<span class="math display">\[\delta_k=F_{\theta,k}(I_k,\delta_{k-1}).\]</span>
-<p>给定一条模拟路径，依次计算各期持仓、交易费用及终端损益。对包含 <span class="math inline">\(M\)</span> 条等权路径的样本，经验熵风险为</p>
-<span class="math display">\[\widehat\rho_\lambda(\theta)=\frac{1}{\lambda}\log\!\left(\frac{1}{M}\sum_{j=1}^M e^{-\lambda Y_T^{\theta,j}}\right).\]</span>
-<p>训练通过对上述损益函数求导来更新参数。理论 Delta 不参与监督训练。权利金对所有策略相同时，现金平移性质保证其不改变最优参数。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=13">Bühler 等（2018），命题 4.9</a>在有限情景空间和相应的逼近条件下证明，随着网络策略类逐步扩大，受限优化问题的最优值收敛到原问题的最优值。该结果讨论的是函数类的逼近能力。固定网络的优化误差和样本外误差仍需单独评估。</p>
-</section>
-<section class="level2" id="paper-evidence"><h2>原论文的数值结果</h2>
-<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=21">原论文第 5.2 节</a>在风险中性的 Heston 模型下模拟价格路径，以股票和同到期日的方差互换为对冲工具。在零费用条件下，作者比较了按不同 ES 水平训练的策略。为排除初始权利金差异的影响，图 7 对各策略采用相同的风险中性价格。</p>
-<div class="table-scroll" tabindex="0"><table><caption>Heston 模型下不同训练目标对应的样本外损失</caption><thead><tr><th scope="col">训练目标</th><th scope="col">平均损失</th><th scope="col">测试集 50% ES</th><th scope="col">测试集 99% ES</th></tr></thead><tbody><tr><th scope="row">50% ES</th><td>0.1514</td><td>0.2531</td><td>2.3631</td></tr><tr><th scope="row">99% ES</th><td>0.2635</td><td>0.5270</td><td>1.8034</td></tr></tbody></table></div>
-<p>数据取自<a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=26">原论文图 7 附表</a>。训练目标从 50% ES 改为 99% ES 后，测试集的 99% ES 从 2.3631 降至 1.8034，平均损失从 0.1514 升至 0.2635。对极端亏损赋予较高权重，可能伴随平均损失的增加。</p>
-<p><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1802.03042v1#page=28">原论文第 5.3 节</a>进一步讨论比例费率与无差异价格增量的关系。作者以连续交易下的无摩擦价格为参照，在双对数坐标中考察小费率情形。Black–Scholes 实验的直线斜率预先固定为 <span class="math inline">\(2/3\)</span>，只拟合截距。Heston 实验允许斜率自由变化，最小二乘估计为 0.71。这两个数值的统计含义不同。</p>
-</section>
-<section class="level2" id="experiment-design"><h2>独立实验的市场设定</h2>
-<p>以下实验单独考察比例交易成本和波动率设定偏差。合约参数、<a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/blob/b4c570a25f7134950579db37cc2cfe74ba4895ff/deep_hedging/deep_hedging.py#L133-L197">交易成本的计算</a>和<a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/blob/b4c570a25f7134950579db37cc2cfe74ba4895ff/loss_metrics/entropy.py#L4-L8">经验熵风险的定义</a>沿用 <a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/blob/b4c570a25f7134950579db37cc2cfe74ba4895ff/colab/deep_hedging_colab.ipynb">Tam（2021）</a> 的设定。本节采用独立编写的 PyTorch 程序，重新设定网络结构、训练日程和测试样本。</p>
-<p>卖出一份 30 天期欧式看涨期权，<span class="math inline">\(Z=(S_T-K)^+\)</span>，<span class="math inline">\(S_0=K=100\)</span>。利率与股息率均为零，按日调仓，<span class="math inline">\(\Delta t=1/365\)</span>。股票价格按几何布朗运动的精确离散形式模拟，其中 <span class="math inline">\(\xi_k\)</span> 为独立标准正态变量。</p>
-<span class="math display">\[S_{k+1}=S_k\exp\!\left(-\tfrac12\sigma^2\Delta t+\sigma\sqrt{\Delta t}\,\xi_{k+1}\right).\]</span>
-<h3>基准策略</h3>
-<p>基准策略采用 <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1086/260062">Black 与 Scholes（1973）</a> 的看涨期权 Delta。设 <span class="math inline">\(\tau_k=(30-k)/365\)</span> 为剩余年限，<span class="math inline">\(\sigma_0=20\%\)</span> 为定价波动率，<span class="math inline">\(\Phi\)</span> 为标准正态分布函数，则</p>
-<span class="math display">\[\Delta_k^{\rm BS}=\Phi\!\left(\frac{\log(S_k/K)+\frac12\sigma_0^2\tau_k}{\sigma_0\sqrt{\tau_k}}\right).\]</span>
-<p>下图在相同价格区间上给出三个交易日的理论 Delta。第 1、15、29 天分别对应 29、15、1 天的剩余期限。临近到期时，Delta 对股价的敏感度在行权价附近上升。</p>
-<div class="delta-lab" lang="zh-CN" role="group" aria-label="Black–Scholes 看涨期权 Delta">
-  <label class="dl-price">
-    <span>标的价格 S</span>
-    <span class="dl-value" aria-hidden="true">102.0</span>
-    <input type="range" min="85" max="115" step="0.1" value="102" aria-label="标的价格 S">
-  </label>
-  <svg class="dl-chart" role="img" aria-label="第 1、15、29 天的看涨期权 Delta 曲线。横轴为标的价格 S，纵轴为 Delta。越接近到期日，曲线在行权价 100 附近越陡。"></svg>
-  <div class="dl-legend" aria-live="polite" aria-atomic="true">
-    <span class="dl-one"><span>第 1 天</span><b>0.6478</b></span>
-    <span class="dl-mid"><span>第 15 天</span><b>0.6945</b></span>
-    <span class="dl-end"><span>第 29 天</span><b>0.9711</b></span>
-  </div>
-</div>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
-<h3>网络策略与样本划分</h3>
-<p>网络输入为标准化对数价内程度 <span class="math inline">\(\log(S_k/K)/(\sigma_0\sqrt{\tau_k})\)</span>、相对剩余期限 <span class="math inline">\(\tau_k/T\)</span> 和上期持仓 <span class="math inline">\(\delta_{k-1}\)</span>。隐藏层含 16 个双曲正切单元。输出层用 sigmoid 函数将持仓限制在 0 至 1 股之间。各交易日共享 81 个待估参数。</p>
-<p>训练波动率为 20%，风险厌恶系数 <span class="math inline">\(\lambda=1\)</span>。费率分别取 0 和 10 个基点。每种费率使用三个随机种子（17、41、73）独立训练。每次训练用 Adam 更新 1,200 步，每步生成 512 条新路径。</p>
-<p>样本外测试使用独立的 10 万组标准正态增量，随机种子为 20251228。分别按 20% 和 22% 的年化波动率生成测试路径。每个情形中，两种策略使用相同路径，初始权利金均为 2.28715。改变测试波动率时，定价波动率、特征变换和已训练参数均保持不变。</p>
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>deep-hedging – Topics in QF</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b82b626913fb92a8b9be04cecd5320fa.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Topics in QF</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec01-FinancialEngineering_Summer2025.html"> 
+<span class="menu-text">Lecture 01</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec02-StochCal_Summer2025.html"> 
+<span class="menu-text">Lecture 02</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec03-BlackMertonScholes-1_Summer2025.html"> 
+<span class="menu-text">Lecture 03</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec04_Summer2025/NSD_Lec04-BlackMertonScholes-2_Summer2025.html"> 
+<span class="menu-text">Lecture 04</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec05_Summer2025/NSD_Lec05-Volatility_Summer2025.html"> 
+<span class="menu-text">Lecture 05</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec06-OptimalOrderExecution_Summer2025.html"> 
+<span class="menu-text">Lecture 06</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./NSD_Lec07-MathInAMM_Summer2025.html"> 
+<span class="menu-text">Lecture 07</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./deep-hedging.html" aria-current="page"> 
+<span class="menu-text">Deep Hedging</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#深度对冲-deep-hedging" id="toc-深度对冲-deep-hedging" class="nav-link active" data-scroll-target="#深度对冲-deep-hedging">深度对冲 (Deep Hedging)</a>
+  <ul class="collapse">
+  <li><a href="#deep-hedging" id="toc-deep-hedging" class="nav-link" data-scroll-target="#deep-hedging">Deep Hedging</a>
+  <ul class="collapse">
+  <li><a href="#machine-learning-notation" id="toc-machine-learning-notation" class="nav-link" data-scroll-target="#machine-learning-notation">Machine Learning Notation</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="深度对冲-deep-hedging" class="level1">
+<h1>深度对冲 (Deep Hedging)</h1>
+<p>Quotes from <a href="https://zhuanlan.zhihu.com/p/551266465">知乎</a>:</p>
+<blockquote class="blockquote">
+<p>早在2008年，摩根大通（J.P. Morgan）量化策略分析师 Hans Buehler 就开始考虑用一种新方法来做衍生品对冲，并认为这种方法颠覆了现代大部分量化金融理论。他认为依靠机器学习技术，可以根据过去有效的方法来确定未来的哪些对冲可能有效。银行可以仅使用基于数据的方法来对冲衍生品，而不是用传统的 Black-Scholes、Heston 模型。</p>
+</blockquote>
+<div class="center">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.risk.net/sites/default/files/styles/landscape_750_463/public/2022-02/Hans%20Buehler%203.jpg.webp?h=3a282f46&amp;itok=u9WO0AZL" class="img-fluid figure-img"></p>
+<figcaption>Hans Buehler</figcaption>
+</figure>
+</div>
+<p><a href="https://www.risk.net/people/7956216/hans-buehler">图片来源：Risk.net</a></p>
+</div>
+<p>Quotes from <a href="https://www.risk.net/awards/7926411/quant-of-the-year-hans-buehler#cxrecs_s">Risk.net</a>:</p>
+<blockquote class="blockquote">
+<p>Statistical hedging was only a forerunner, though, to Buehler’s true objective: a machine that could learn how to form replicating portfolios for complex over-the-counter derivatives, for which payoffs might be path-dependent and data scarce.</p>
+<p>Buehler dubbed it “deep hedging” – and he went on to describe such a machine in a 2019 paper of that title. The paper has garnered more than 10,000 views and downloads across different sites since publication. A LinkedIn post of a presentation he gave on the topic last year was viewed 33,000 times.</p>
+<p>To apply deep hedging required one additional step, however.</p>
+<p>The neural network demands far more data for training than exists. So, Buehler and his JP Morgan colleagues built a market generator to create simulated but realistic market data to train the model on.</p>
+<p>Last year, Buehler detailed the firm’s work using signatures – a way of encoding time series data that captures how the data evolves through time – to build a data generator that replicates features of real markets, including correlations.</p>
+<p>In another working paper also released last year, JP Morgen quants proposed a way to eliminate the ‘drift’ the machine would otherwise learn from observing a market that trends. Essentially, this is a way to stop the engine thinking markets that have drifted higher in the recent past always will. “You need to make sure the machine understands that’s an estimation error,” Buehler says.</p>
+</blockquote>
+<section id="deep-hedging" class="level2">
+<h2 class="anchored" data-anchor-id="deep-hedging">Deep Hedging</h2>
+<p>Bühler 提供了两种版本的 Deep Hedging 论文:</p>
+<ul>
+<li>使用 math finance notation 的版本: <span class="citation" data-cites="buehlerDeepHedging">(<a href="#ref-buehlerDeepHedging" role="doc-biblioref">Buehler, Gonon, Teichmann, and Wood n.d.</a>)</span></li>
+<li>使用 machine learning notation 的版本: <span class="citation" data-cites="buehlerDeepHedgingHedging">(<a href="#ref-buehlerDeepHedgingHedging" role="doc-biblioref">Buehler, Gonon, Teichmann, Wood, Mohan, et al. n.d.</a>)</span></li>
+</ul>
+<section id="machine-learning-notation" class="level3">
+<h3 class="anchored" data-anchor-id="machine-learning-notation">Machine Learning Notation</h3>
+<p>Modern quantitative finance has developed a rich toolkit for handling derivative pricing and risk management under the idealized “complete markets” assumption of perfect hedgability in the absence of any trading restrictions or cost. It has not yet succeeded in providing a scalable industrial approach under more realistic conditions which take into account such market frictions. As a consequence, the practical risk management of non-electronic over-the-counter derivatives is still to a large extent manual, driven by the trader’s intuitive understanding of the shortcomings of the existing derivative tools.</p>
+<p>In this article, we take a first step towards a more integrated, realistic and robust approach to automated derivative risk management by applying modern deep reinforcement learning policy search. In the context of derivatives risk management, a policy means a hedging strategy. We propose to use neural networks to represent our hedging strategies.</p>
+<p>The networks are trained on simulations of future states of the market, including all relevant hedging instruments. Designing a market simulator is not the focus of this paper, and we use toy simulators for the experiments presented here; an advantage of our approach is that the procedure for learning the optimal hedging policy is independent of the choice of market simulator. This is not the case for standard approaches to hedging derivatives.</p>
+<p>关于 Hedging Instrument 的假设:</p>
+<ul>
+<li>it can be traded daily with sufficient liquidity (but not necessarily at zero cost)</li>
+<li>our trading does not affect the price</li>
+</ul>
+<p>Notation:</p>
+<ul>
+<li><span class="math inline">\(d\)</span>: <span class="math inline">\(d\)</span> 种 hedging instruments are used in each time step.</li>
+<li><span class="math inline">\(\mathcal{S}_t\)</span>: The market observed at some point <span class="math inline">\(t\)</span> represents our state space <span class="math inline">\(\mathcal{S}_t\)</span>.
+<ul>
+<li>all current and past prices</li>
+<li>cost estimates</li>
+<li>news</li>
+<li>anything else we might deem necessary for determining our risk management strategies</li>
+<li>past trading decisions</li>
+<li>the internal state of our policy</li>
+</ul></li>
+<li><span class="math inline">\(s_t \in \mathcal{S}_t\)</span>: the state of the market at time <span class="math inline">\(t\)</span>.</li>
+<li><span class="math inline">\(h_t \equiv h_t(s_t)\)</span>: Holding a hedging instrument will at some point trigger a cash flow, either positive (received) or negative (paid). These payments are denoted by the d-dimensional function vector <span class="math inline">\(h_t(s_t)\)</span>.</li>
+<li><span class="math inline">\(H_t \equiv H_t(s_t)\)</span>: the vector of observable mid-market prices at time <span class="math inline">\(t\)</span>.</li>
+<li><span class="math inline">\(\delta_t\)</span>: our current position in our hedging instruments.</li>
+</ul>
+<p>TODO: TO BE CONTINUED…</p>
+
+
+
 </section>
-<section class="level2" id="empirical-results"><h2>成交额与样本外风险</h2>
-<p>表中 BS 表示逐日 Delta 对冲，NN 表示神经网络策略。成交额为单份合约整个存续期内的累计交易金额，包含初始建仓。各项指标先在测试路径上计算，再对三个网络的结果取算术平均。损益已扣除交易费用。</p>
-<div class="table-scroll" tabindex="0"><table><caption>测试波动率为 20% 时的样本外结果</caption><thead><tr><th scope="col">费率与策略</th><th scope="col">成交额</th><th scope="col">平均损益</th><th scope="col">标准差</th><th scope="col">熵风险</th><th scope="col">95% ES</th></tr></thead><tbody><tr><th scope="row">0 bp · BS</th><td>222.32</td><td>−0.0014</td><td>0.3600</td><td>0.0697</td><td>0.8408</td></tr><tr><th scope="row">0 bp · NN</th><td>218.24</td><td>−0.0014</td><td>0.3669</td><td>0.0708</td><td>0.8142</td></tr><tr><th scope="row">10 bp · BS</th><td>222.32</td><td>−0.2237</td><td>0.3753</td><td>0.3007</td><td>1.1444</td></tr><tr><th scope="row">10 bp · NN</th><td>173.78</td><td>−0.1755</td><td>0.4165</td><td>0.2638</td><td>1.0640</td></tr></tbody></table></div>
-<p>零费率下，网络策略与基准策略的经验熵风险分别为 0.0708 和 0.0697，差值约为 0.0010。网络策略的 95% ES 略低，但损益标准差略高。</p>
-<p>费率为 10 个基点时，网络策略的平均成交额比基准低 21.83%，平均交易费用相应减少 0.0485。两种策略的平均损益相差 0.0482，主要来自交易费用的差异。网络策略的经验熵风险从基准的 0.3007 降至 0.2638，损益标准差则从 0.3753 升至 0.4165。</p>
-<h3>前期持仓对调仓的影响</h3>
-<p>固定第 29 天的股价及剩余期限，分别将前期持仓设为 0.2 和 0.8 股。下图展示三个网络输出的平均值。虚线为理论 Delta。每条曲线均在给定前期持仓下计算，未按实际路径出现的频率加权。</p>
-<figure class="dh-group"><div class="dh-images">
-<img alt="零费率下的条件持仓曲线" src="assets/figures/policy-zero.png" decoding="async">
-<img alt="费率为 10 个基点时的条件持仓曲线" src="assets/figures/policy-ten.png" decoding="async">
-</div><figcaption>独立实验的第 29 天持仓截面。蓝线和紫线分别对应 0.2 股和 0.8 股的前期持仓。</figcaption></figure>
-<p>当股价等于行权价时，零费率网络给出的平均目标持仓分别为 0.5069 和 0.5023 股。费率升至 10 个基点后，对应数值为 0.4107 和 0.5938 股。两组结果表明，在这一给定状态下，计入费用的网络对原有持仓的调整幅度较小。</p>
 </section>
-<section class="level2" id="volatility-mismatch"><h2>波动率设定偏差与估计局限</h2>
-<div class="table-scroll" tabindex="0"><table><caption>测试波动率为 22% 时的样本外结果</caption><thead><tr><th scope="col">费率与策略</th><th scope="col">成交额</th><th scope="col">平均损益</th><th scope="col">标准差</th><th scope="col">熵风险</th><th scope="col">95% ES</th></tr></thead><tbody><tr><th scope="row">0 bp · BS</th><td>230.26</td><td>−0.2302</td><td>0.4065</td><td>0.3239</td><td>1.2575</td></tr><tr><th scope="row">0 bp · NN</th><td>225.74</td><td>−0.2303</td><td>0.4039</td><td>0.3198</td><td>1.2091</td></tr><tr><th scope="row">10 bp · BS</th><td>230.26</td><td>−0.4605</td><td>0.4353</td><td>0.5715</td><td>1.5869</td></tr><tr><th scope="row">10 bp · NN</th><td>179.55</td><td>−0.4101</td><td>0.4446</td><td>0.5149</td><td>1.4198</td></tr></tbody></table></div>
-<p>测试波动率从 20% 升至 22% 后，两种策略在零费率下的平均损益均降至约 −0.230。零漂移下，可预测且有界的持仓产生的期望交易收益为零。波动率上升增加了看涨期权的期望支付，而实验中的初始权利金保持不变。因此，平均损益下降不能单独归因于持仓预测误差。</p>
-<p>费率为 10 个基点时，网络策略的样本熵风险比基准低 0.0566。三次训练对应的差值在 −0.0569 至 −0.0561 之间。该范围只描述改变训练种子后的结果，未涵盖市场模型变化所带来的不确定性。</p>
-<p><strong>有限样本的限制。</strong> 未截断的对数正态分布不存在有限的正指数矩。若最后一次调仓后持股严格少于一股，股价大幅上升时，看涨期权卖方的损失仍随终值线性增长。在这一设定下，总体熵风险可能发散。因此，表中熵风险只描述给定的有限测试样本，不能据此推断总体风险有限或策略在其他市场条件下仍保持相同排序。</p>
-<div class="study-downloads"><a class="smallpill" download href="experiments/deep-hedging.zip">下载实验代码、参数与数据</a><a class="smallpill" download href="experiments/metrics.csv">逐次结果 CSV</a></div>
 </section>
-<section class="level2" id="quarto-bibliography"><h2>参考文献</h2>
-<ol id="refs" lang="en" role="list">
-<li id="ref-blackScholes">Black, F., &amp; Scholes, M. (1973). The pricing of options and corporate liabilities. <em>Journal of Political Economy, 81</em>(3), 637–654. <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1086/260062">https://doi.org/10.1086/260062</a></li>
-<li id="ref-buehlerDeepHedging">Bühler, H., Gonon, L., Teichmann, J., &amp; Wood, B. (2018). <em>Deep hedging</em>. <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1802.03042v1">arXiv:1802.03042v1</a>.</li>
-<li id="ref-buehlerDeepHedgingHedging">Tam, Y. M. (2021). <em>Deep hedging demo: Pricing derivatives using machine learning</em> (Version <a target="_blank" rel="noopener noreferrer" href="https://github.com/YuMan-Tam/deep-hedging/tree/b4c570a25f7134950579db37cc2cfe74ba4895ff">b4c570a</a>) [Computer software]. GitHub.</li>
-</ol>
-</section></section></div>
- <nav class="pager" aria-label="Adjacent lectures"><a href="NSD_Lec07-MathInAMM_Summer2025.html"><span>Previous</span>Math in AMM</a><a href="index.html#lectures"><span>Course</span>All lectures</a></nav>
- </article></main>
- <dialog class="zoom" aria-label="Enlarged figure"><button type="button" class="iconbtn" aria-label="Close enlarged figure"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button><img alt=""></dialog>
-<footer class="foot shell"><span>Topics in Quantitative Finance</span><span>Summer 2025</span></footer>
-<dialog id="search" class="glass" aria-label="Search lectures">
- <form class="searchline" method="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.55"/><path d="m16.3 16.3 4.7 4.7"/></svg><input type="search" name="query" placeholder="Search lectures, topics and code" aria-label="Search lectures, topics and code" autocomplete="off" spellcheck="false"><button type="submit" class="iconbtn" aria-label="Close search"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
- <div class="results" aria-live="polite"></div>
-</dialog>
-<div role="status" id="toast"></div>
-</body>
-</html>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-buehlerDeepHedging" class="csl-entry" role="listitem">
+Buehler, Hans, Lukas Gonon, Josef Teichmann, and Ben Wood. n.d. <span>“Deep Hedging.”</span> {{SSRN Scholarly Paper}}. Rochester, NY: Social Science Research Network. Accessed August 4, 2025.
+</div>
+<div id="ref-buehlerDeepHedgingHedging" class="csl-entry" role="listitem">
+Buehler, Hans, Lukas Gonon, Josef Teichmann, Ben Wood, Baranidharan Mohan, and Jonathan Kochems. n.d. <span>“Deep Hedging: Hedging Derivatives Under Generic Market Frictions Using Reinforcement Learning.”</span> {{SSRN Scholarly Paper}}. Rochester, NY: Social Science Research Network. Accessed August 4, 2025.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
