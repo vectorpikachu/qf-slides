@@ -1,0 +1,35 @@
+.reader[data-index="7"] .paper-title h1{max-width:none;line-height:1.25;letter-spacing:-.035em}
+.reader[data-index="7"] .paper-title h1 span{display:inline-block;font-size:.94em}
+.reader[data-index="7"] .toc nav a{font-size:.93rem;line-height:1.55;padding-block:10px}
+.dh-lesson{letter-spacing:.005em;line-height:1.91;text-align:start}
+.dh-lesson .dh-lead{font-size:1.04em;color:var(--ink);line-height:1.85}
+.dh-lesson .dh-lead em{font-size:1em;color:var(--blue)}
+.dh-lesson :is(h2,h3){letter-spacing:-.02em;line-height:1.42;text-wrap:pretty}
+.dh-lesson .dh-group{padding:0;margin:1.2rem 0 2rem;break-inside:avoid}
+.dh-lesson .dh-images{display:flex;justify-content:center;gap:12px;align-items:center}
+.dh-lesson .dh-images>img{min-width:0;width:calc(50% - 6px);background:white;border:1px solid var(--hair)}
+.dh-lesson .dh-images>img:only-child{width:min(100%,555px)}
+.dh-lesson figcaption{margin:12px auto;max-width:38em;line-height:1.7;font-size:.92rem;text-align:center;text-wrap:pretty}
+.dh-lesson #refs{font-size:.94rem;line-height:1.72;color:var(--text);padding:0;list-style:none}
+.dh-lesson #refs li{padding-left:1.6em;text-indent:-1.6em;overflow-wrap:anywhere}
+.dh-lesson li{margin-bottom:.8em}
+.dh-lesson em{font-size:1.015em}
+.dh-lesson .table-scroll{border-radius:14px}
+.dh-lesson table{font-size:.922rem;letter-spacing:0;font-variant-numeric:tabular-nums}
+.dh-lesson caption{font-weight:610;line-height:1.55;font-size:.98rem;color:var(--ink);padding:15px 14px;text-align:left;caption-side:top}
+.dh-lesson table :is(td,th){text-align:right;white-space:nowrap;padding:11px 13px;min-width:unset}
+.dh-lesson table th:first-child{text-align:left}
+.study-downloads{display:flex;gap:12px;flex-wrap:wrap;margin:1.35rem 0 2rem}
+.study-downloads a.smallpill{color:var(--blue);text-decoration:none;background:var(--whisper);font-size:.94rem}
+.study-downloads a.smallpill:hover{border-color:var(--blue)}
+@media(max-width:700px){
+ .reader[data-index="7"] .paper-title h1 span{display:block;font-size:.86em;margin-top:3px}
+ .reader[data-index="7"] .paper-title .meta{font-size:.81rem;flex-wrap:wrap}
+ .dh-lesson .dh-images{flex-direction:column}
+ .dh-lesson .dh-images>img{width:100%;max-width:480px}
+ .dh-lesson figcaption{text-align:start}
+ .dh-lesson table{font-size:.88rem}
+ .dh-lesson table th:first-child{position:sticky;left:0;background:var(--solid);border-right:1px solid var(--hair)}
+ .dh-lesson table :is(td,th){padding:10px 9px}
+ .dh-lesson caption{width:285px;position:sticky;left:0}
+}

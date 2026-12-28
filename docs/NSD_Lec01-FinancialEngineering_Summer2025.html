@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Financial Engineering · QF Slides</title>
+<meta name="description" content="Topics in Quantitative Finance, Summer 2025. Lecture notes by Tai-Ho Wang (王太和).">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('qf-theme')||'light'}catch{}</script>
+<script>window.MathJax={options:{enableMenu:false,ignoreHtmlClass:"no-tex",processHtmlClass:"math"},startup:{typeset:false},chtml:{scale:1.02}};</script>
+ <script defer src="assets/mathjax/tex-chtml-full.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body class="reader" data-index="0" data-root="">
+<a href="#main" class="skip">Skip to content</a>
+<div class="atmosphere" aria-hidden="true"></div>
+<header class="top shell">
+ <div class="bar glass">
+  <button type="button" class="iconbtn toc-toggle" title="Contents" aria-label="Contents" aria-controls="toc" aria-expanded="false"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 9h1m-1 3h1"/></svg></button><a class="brand" href="index.html"><img src="assets/mark.svg" width="41" height="36" alt="">QF Slides</a><span class="crumb">Lecture 01</span>
+  <div class="tools">
+   <button type="button" class="search-trigger" aria-label="Search lectures" aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.55"/><path d="m16.3 16.3 4.7 4.7"/></svg><span>Search lectures</span><kbd>⌘ K</kbd></button>
+   <span class="rule"></span>
+   <button type="button" class="theme iconbtn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg aria-hidden="true" class="icon i-moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.98 13.03A9 9 0 0 1 10.97 3.02 9.05 9.05 0 1 0 20.98 13.03Z"/></svg><svg aria-hidden="true" class="icon i-sun" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.41 1.41m11.18 11.18L19 19M5 19l1.41-1.41M17.59 6.41 19 5"/></svg></button>
+   <a class="iconbtn repo" target="_blank" rel="noopener noreferrer" aria-label="Original GitHub repository" title="Original GitHub repository" href="https://github.com/vectorpikachu/qf-slides"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 .7C5.67.7.55 5.84.55 12.18c0 5.05 3.28 9.34 7.83 10.85.57.11.78-.25.78-.55v-2.14c-3.18.7-3.86-1.35-3.86-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.44-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17A10.9 10.9 0 0 1 12 6.22c.97 0 1.94.13 2.86.38 2.18-1.48 3.14-1.17 3.14-1.17.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.4-2.67 5.36-5.22 5.65.41.36.78 1.05.78 2.12v3.16c0 .31.2.67.79.55a11.45 11.45 0 0 0 7.82-10.85C23.46 5.84 18.33.7 12 .7Z"/></svg></a>
+  </div>
+ </div>
+</header>
+<div class="progress"></div>
+ <main class="shell layout" id="main">
+ <aside class="toc glass" id="toc"><div class="toc-title"><a href="index.html#lectures"><svg aria-hidden="true" class="icon i-grid" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.65"/><rect x="3" y="14" width="7" height="7" rx="1.65"/><rect x="14" y="3" width="7" height="7" rx="1.65"/><rect x="14" y="14" width="7" height="7" rx="1.65"/></svg>All lectures</a><button type="button" aria-label="Close contents" class="close-toc iconbtn"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+ <a class="toc-head" href="#main">Financial Engineering</a>
+ <nav aria-label="Contents"><a href="#coordinates">Coordinates</a><a href="#teaching-assistants">Teaching Assistants</a><a href="#aims-of-this-course">Aims of this course</a><a href="#agenda">Agenda</a><a href="#online-resources">Online resources</a><a href="#financial-market">Financial market</a><a href="#financial-products">Financial products</a><a href="#what-is-financial-engineering">What is financial engineering?</a><a href="#what-is-financial-engineering-for">What is financial engineering for?</a><a href="#what-skills-are-required-to-be-a-financial-engineer">What skills are required to be a financial engineer?</a><a href="#quantitative-analyst---quant">Quantitative analyst - Quant</a><a href="#mathbbp-quant-v.s.-mathbbq-quant">P quant v.s. Q quant</a><a href="#theory-of-asset-pricing">Theory of asset pricing</a><a href="#law-of-one-price">Law of one price</a><a href="#monotonicity">Monotonicity</a><a href="#linearity">Linearity</a><a href="#principle-of-no-arbitrage">Principle of no arbitrage</a><a href="#fundamental-theorem-of-asset-pricing">Fundamental theorem of asset pricing</a><a href="#decentralized-finance-defi">Decentralized Finance (DeFi)</a><a href="#decentralized-finance-uses">Decentralized Finance Uses</a><a href="#automated-market-making">Automated Market Making</a><a href="#amm-vs-clob">AMM vs CLOB</a><a href="#amm-vs-clob-1">AMM vs CLOB</a><a href="#brief-introduction-to-jupyter-notebook-and-python">Brief introduction to Jupyter notebook and Python</a><a href="#head-1">Head 1</a><a href="#head-2">Head 2</a><a href="#numpy.arange-vs-numpy.linspace">numpy.arange vs numpy.linspace</a><a href="#probability-distributions-in-scipy.stats">Probability distributions in scipy.stats</a></nav>
+ </aside><button type="button" class="veil" aria-label="Dismiss contents" tabindex="-1"></button>
+ <article class="page glass">
+ <header class="paper-title c1" id="lecture-1-financial-engineering-in-a-nutshell">
+  <div class="paper-actions"><span class="eyebrow">Lecture 01</span>
+  <a class="smallpill" href="notebooks/NSD_Lec01-FinancialEngineering_Summer2025.ipynb" title="Download the reconstructed notebook" download><svg aria-hidden="true" class="icon i-download" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Notebook</a>
+  <button type="button" class="save iconbtn" data-save="0" aria-label="Save Financial Engineering" aria-pressed="false" title="Save lecture"><svg aria-hidden="true" class="icon i-bookmark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5A2 2 0 0 1 7.5 3h9a2 2 0 0 1 2 2v16l-6.5-4.25L5.5 21Z"/></svg></button></div>
+  <h1>Financial engineering in a nutshell</h1>
+  <div class="meta"><span>Tai-Ho Wang (王太和)</span><i></i><span>Summer 2025</span></div>
+ </header>
+ <div id="quarto-document-content" class="prose">
+
+<section class="level2 lead-in">
+
+
+
+<p class="macro-wrap"><span class="math display macros">\[
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\F}{\mathcal{F} }
+\newcommand{\cF}{\mathcal{F} }
+\newcommand{\E}{\mathbb{E} }
+\newcommand{\Eof}[1]{\mathbb{E}\left[ #1 \right]}
+\newcommand{\Etof}[1]{\mathbb{E}_t\left[ #1 \right]}
+\def\Cov{{ \mbox{Cov} }}
+\def\Var{{ \mbox{Var} }}
+\newcommand{\1}{\mathbf{1} }
+\newcommand{\p}{\partial}
+\newcommand{\PP}{\mathbb{P} }
+\newcommand{\Pof}[1]{\mathbb{P}\left[ #1 \right]}
+\newcommand{\QQ}{\mathbb{Q} }
+\newcommand{\R}{\mathbb{R} }
+\newcommand{\DD}{\mathbb{D} }
+\newcommand{\HH}{\mathbb{H} }
+\newcommand{\spn}{\mathrm{span} }
+\newcommand{\cov}{\mathrm{cov} }
+\newcommand{\HS}{\mathcal{L}_{\mathrm{HS}} }
+\newcommand{\Hess}{\mathrm{Hess} }
+\newcommand{\trace}{\mathrm{trace} }
+\newcommand{\LL}{\mathcal{L} }
+\newcommand{\s}{\mathcal{S} }
+\newcommand{\ee}{\mathcal{E} }
+\newcommand{\ff}{\mathcal{F} }
+\newcommand{\hh}{\mathcal{H} }
+\newcommand{\bb}{\mathcal{B} }
+\newcommand{\dd}{\mathcal{D} }
+\newcommand{\g}{\mathcal{G} }
+\newcommand{\half}{\frac{1}{2} }
+\newcommand{\T}{\mathcal{T} }
+\newcommand{\bit}{\begin{itemize}}
+\newcommand{\eit}{\end{itemize}}
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\newcommand{\tr}{\mbox{tr}}
+\]</span></p>
+</section>
+<section class="level2" id="coordinates">
+<h2 class="anchored" data-anchor-id="coordinates">Coordinates</h2>
+<ul>
+<li>Email: tai-ho.wang@baruch.cuny.edu</li>
+<li>Webpage: <a href="https://mfe.baruch.cuny.edu/tai-ho.wang" rel="noopener noreferrer" target="_blank">mfe.baruch.cuny.edu/tai-ho.wang</a></li>
+</ul>
+</section>
+<section class="level2" id="teaching-assistants">
+<h2 class="anchored" data-anchor-id="teaching-assistants">Teaching Assistants</h2>
+<p><span class="original-emphasis">丁宏骏</span></p>
+<ul>
+<li>北大计算机本科毕</li>
+<li>Baruch MFE 2025 incoming student</li>
+<li>Email: dinghongjun@stu.pku.edu.cn</li>
+</ul>
+<p><span class="original-emphasis">李新宇</span></p>
+<ul>
+<li>北大数院直博</li>
+<li>Email: xinyu911@stu.pku.edu.cn</li>
+</ul>
+</section>
+<section class="level2" id="aims-of-this-course">
+<h2 class="anchored" data-anchor-id="aims-of-this-course">Aims of this course</h2>
+<ul>
+<li>To be familiar with the financial products and the modeling of their prices</li>
+<li>To be familiar with well-known pricing models.</li>
+<li>To be familiar with the principle of no arbitrage and its applications</li>
+<li>To gain exposure to automated market making in decentralized exchange</li>
+<li>To grasp theories of probability and statistics underpinning the models</li>
+<li>To gain experiences in working with Jupyter notebook and programming in <code>python</code></li>
+</ul>
+</section>
+<section class="level2" id="agenda">
+<h2 class="anchored" data-anchor-id="agenda">Agenda</h2>
+<ul>
+<li>Financial market and financial product</li>
+<li>What is financial engineering?</li>
+<li><span class="math inline">\(\mathbb{P}\)</span> quant v.s. <span class="math inline">\(\mathbb{Q}\)</span> quant</li>
+<li>Theory of pricing
+<ul>
+<li>Law of one price</li>
+<li>Monotonicity</li>
+<li>Linearity</li>
+</ul></li>
+<li>Principle of no arbitrage</li>
+<li>Decentralized finance (DeFi) and automated market making (AMM)</li>
+<li>Brief introduction to Jupyter notebook and programming in <code>python</code></li>
+</ul>
+</section>
+<section class="level2" id="online-resources">
+<h2 class="anchored" data-anchor-id="online-resources">Online resources</h2>
+<ul>
+<li><a href="https://www.investopedia.com/" rel="noopener noreferrer" target="_blank">Investopedia</a></li>
+<li><a href="https://www.wikipedia.org/" rel="noopener noreferrer" target="_blank">Wikipedia</a></li>
+<li><a href="https://www.arpm.co/" rel="noopener noreferrer" target="_blank">Advanced Risk and Portfolio Management</a></li>
+</ul>
+ 
+<center>
+<span class="original-emphasis">Financial Markets and Financial Productions</span>
+</center>
+
+</section>
+<section class="level2" id="financial-market">
+<h2 class="anchored" data-anchor-id="financial-market">Financial market</h2>
+<p>Quotes from <a href="https://www.investopedia.com" rel="noopener noreferrer" target="_blank">Investopedia</a>:</p>
+<blockquote class="blockquote">
+<p><em>A financial market is a broad term describing any marketplace where buyers and sellers participate in the trade of assets such as equities, bonds, currencies and derivatives. Financial markets are typically defined by having transparent pricing, basic regulations on trading, costs and fees, and market forces determining the prices of securities that trade.</em></p>
+</blockquote>
+<p>注:</p>
+<ul>
+<li>equities: 股票</li>
+<li>bonds: 债券</li>
+<li>currencies: 货币</li>
+<li>derivatives: 衍生品</li>
+</ul>
+<p>Types of financial markets and their roles</p>
+<ul>
+<li>Captial market
+<ul>
+<li>bond market</li>
+<li>equity market</li>
+</ul></li>
+<li>Derivative market</li>
+<li>ForEx (foreign exchange) and interbank market</li>
+<li>Primary vs secondary market
+<ul>
+<li>A primary market issues new securities on an exchange.</li>
+<li>The secondary market is where investors purchase securities or assets from other investors, rather than from issuing companies themselves.</li>
+</ul></li>
+<li>OTC (over-the-counter) market</li>
+<li>Third and fourth market</li>
+<li>Decentralized Exchanges (DeExs)</li>
+</ul>
+<p>For more details, visit <a href="https://www.investopedia.com/walkthrough/corporate-finance/1/financial-markets.aspx" rel="noopener noreferrer" target="_blank">Types of Financial Markets and their roles</a> at <a href="https://www.investopedia.com" rel="noopener noreferrer" target="_blank">Investopedia</a>.</p>
+<p>注:</p>
+<ul>
+<li><p>一级市场, 又称发行市场, 初级市场 (Primary Market) 是处理新发行证券的金融市场, 筹集资金的公司, 政府或公共部门通过发行新的股票和债券来进行融资.</p></li>
+<li><p>二级市场 (Secondary Market) 是买卖已经上市公司股票的资本市场. 二级市场可为金融商品的最初投资者提供资金的流动性. 一级市场和二级市场通过证券交易所进行联系.</p></li>
+<li><p>股票交易属于场内交易, 也就是交易所交易, 因为所有交易是发生在固定的证券交易所, 有固定的交易时间和合约标准.</p>
+<p>然而, 还有另一个系统, 这就是场外交易市场, 它的交易是由“经纪商” (称为做市商) 促成的, 他们提供金融产品的买卖价格, 有效地确定资产的价格. 现在已经基本上不存在了.</p></li>
+<li><p>第三市场是指原来在证交所上市的股票移到以场外进行交易而形成的市场.</p></li>
+<li><p>第四市场指许多机构大投资者, 进行上市股票和其他证券的交易, 完全撇开经纪商和交易所, 直接与对方联系, 采用这种方式进行证券交易, 形成了第四市场.</p></li>
+</ul>
+<p>We will only cover the equity market and the liquidity pools in DeExs.</p>
+</section>
+<section class="level2" id="financial-products">
+<h2 class="anchored" data-anchor-id="financial-products">Financial products</h2>
+<ul>
+<li>Primary or underlying
+<ul>
+<li>Equity</li>
+<li>Fixed income</li>
+<li>Commodity</li>
+<li>Credit</li>
+<li>Cryptocurrency or token</li>
+</ul></li>
+<li>Secondary or derivatives
+<ul>
+<li>Forward (远期合约) and futures (期货)</li>
+<li>Options (期权)</li>
+<li>Swaps (互换合约)</li>
+</ul></li>
+</ul>
+<p>注:</p>
+<ul>
+<li><p>远期合约: 约定在未来某一特定日期以今天商定的价格买入或卖出某种资产.</p></li>
+<li><p>期货: 约定在未来某一特定日期以今天商定的价格买入或卖出某种资产, 但与远期合约不同的是, 期货合约是标准化的, 在交易所交易.</p></li>
+<li><p>期权给予持有者权利而非义务, 在未来某个时间以预先确定的价格购买 (看涨期权, Call Option) 或出售 (看跌期权, Put Option) 一定数量的资产.</p>
+<p>期权持有人支付一笔期权费 (Premium) 给期权卖方, 以换取这种选择权.</p>
+<p>如果市场价格不利于期权持有人, 则可以选择不行使期权, 最大损失为已支付的期权费.</p></li>
+<li><p>互换是一种协议, 其中两方同意在未来的一段时间内交换一系列现金流.</p></li>
+</ul>
+ 
+<center>
+<span class="original-emphasis">Financial Engineering and Quantitative Finance</span>
+</center>
+
+</section>
+<section class="level2" id="what-is-financial-engineering">
+<h2 class="anchored" data-anchor-id="what-is-financial-engineering">What is financial engineering?</h2>
+<p>According to <a href="https://www.iaqf.org/financial-engineering" rel="noopener noreferrer" target="_blank">this article</a> in the website of International Association for Quantitative Finance (IAQF) (used to be named as IAFE), financial engineering is</p>
+<ul>
+<li>the application of mathematical methods to the solution of problems in finance</li>
+<li>also known as financial mathematics, mathematical finance, and computational finance</li>
+</ul>
+<p>Therefore,</p>
+<ul>
+<li>Financial engineering draws on tools from applied mathematics, computer science, statistics, and economic theory.</li>
+<li>Investment banks, commercial banks, hedge funds, insurance companies, corporate treasuries, and regulatory agencies employ financial engineers.</li>
+<li>These businesses apply the methods of financial engineering to problems such as new product development, derivative securities valuation, portfolio structuring, risk management, and scenario simulation.</li>
+</ul>
+</section>
+<section class="level2" id="what-is-financial-engineering-for">
+<h2 class="anchored" data-anchor-id="what-is-financial-engineering-for">What is financial engineering for?</h2>
+<ul>
+<li>Derivative pricing</li>
+<li>Portfolio construction</li>
+<li>Risk management</li>
+<li>Quantitative trading</li>
+<li>Market making and liquidity provision</li>
+<li>Order implementation</li>
+</ul>
+<p>We shall mostly focus on the pricing of derivatives based on the principle of no arbitrage.</p>
+<p>As pricing is concerned, in financial engineering we usually consider the following types of problems:</p>
+<ul>
+<li>direct problem: under a given model for the underlying, calculate the prices of its derivatives</li>
+<li>inverse problem: for a given set of prices of liquidly derivatives, determine the parameters or even a model that generates the observed market prices.</li>
+</ul>
+</section>
+<section class="level2" id="what-skills-are-required-to-be-a-financial-engineer">
+<h2 class="anchored" data-anchor-id="what-skills-are-required-to-be-a-financial-engineer">What skills are required to be a financial engineer?</h2>
+<p>Quantitative finance is an interdisciplinary field, it requires hard skills in</p>
+<ul>
+<li>Math: calculus, linear algebra, probability, stochastic process, differential equation, optimization, etc</li>
+<li>Finance: derivative pricing theory, modern portfolio theory, market microstructure models</li>
+<li>Statistics: regression and classification, factor analysis, time series analysis</li>
+<li>Programming: R, Python, C++, Matlab, etc</li>
+</ul>
+<p>Nowadays also requires</p>
+<ul>
+<li>machine learning techniques</li>
+<li>sentiment analysis</li>
+</ul>
+</section>
+<section class="level2" id="quantitative-analyst---quant">
+<h2 class="anchored" data-anchor-id="quantitative-analyst---quant">Quantitative analyst - Quant</h2>
+<p>Excerpt from <a href="https://www.investopedia.com/articles/financialcareers/08/quants-quantitative-analyst.asp" rel="noopener noreferrer" target="_blank">Quants: The Rocket Scientists of Wall Street</a> in Investopedia,</p>
+<blockquote class="blockquote">
+<p>As financial securities become increasingly complex, demand has grown steadily for people who not only understand the complex mathematical models that price these securities, but who are able to enhance them to generate profits and reduce risk. These individuals are known as quantitative analysts, or simply “quants.”</p>
+</blockquote>
+<p>Quantitative analysts</p>
+<ul>
+<li>design and implement complex models that allow financial firms to price and trade securities</li>
+<li>front desk quants work directly with traders, providing them with pricing or trading tools</li>
+<li>back office quants validate the models, conduct research and create new strategies</li>
+<li>positions are found almost exclusively in major financial centers with trading operations</li>
+</ul>
+</section>
+<section class="level2" id="mathbbp-quant-v.s.-mathbbq-quant">
+<h2 class="anchored" data-anchor-id="mathbbp-quant-v.s.-mathbbq-quant"><span class="math inline">\(\mathbb{P}\)</span> quant v.s. <span class="math inline">\(\mathbb{Q}\)</span> quant</h2>
+<p>Quants are briefly categorized as <span class="math inline">\(\mathbb{P}\)</span> quants and <span class="math inline">\(\mathbb{Q}\)</span> quants.</p>
+<ul>
+<li><span class="math inline">\(\mathbb{P}\)</span> refers to the physical measure under which the financial assets presumably evolves.</li>
+<li><span class="math inline">\(\mathbb{Q}\)</span> refers to the risk neutral measure for pricing under the principle of no arbitrage.</li>
+</ul>
+<p>The mentality behind <span class="math inline">\(\mathbb P\)</span> quant and the buy side is</p>
+<ul>
+<li>Regard the market as a whole, process historical data then forecast price movements</li>
+<li>Construct portfolio or investment strategy based on performance measures</li>
+<li>Decide the horizon of holding the portfolio</li>
+<li>Risk management</li>
+</ul>
+<p>The mentality behind <span class="math inline">\(\mathbb Q\)</span> quant and the sell side is</p>
+<ul>
+<li>Construct model that could possibly explain the market</li>
+<li>Calibrate parameters of model to market data</li>
+<li>Apply the calibrated model to price new derivatives</li>
+<li>Hedging</li>
+</ul>
+<section class="level3" id="note">
+<h3 class="anchored" data-anchor-id="note">Note</h3>
+<ul>
+<li><p>In this course, we shall cover topics on both sides, though not evenly.</p></li>
+<li><p>Please refer to <a href="https://www.arpm.co/lab/about-quantitative-finance.html#x4-130001" rel="noopener noreferrer" target="_blank">this link</a> in <a href="https://www.arpm.co/" rel="noopener noreferrer" target="_blank">ARPM.co</a> for more details on the interplay between <span class="math inline">\(\mathbb P\)</span> quants and <span class="math inline">\(\mathbb Q\)</span> quants.</p></li>
+<li><p><span class="math inline">\(\PP\)</span> quant (Physical Probability Measure Quantitative Analyst, 物理测度下的量化分析) 关注的是资产在现实世界概率测度 (记作 <span class="math inline">\(\PP\)</span>) 下的行为, 他们试图理解和预测市场的真实运动. 在买方 (buy side), 预测真实市场的价格走势、风险评估等.</p>
+<p>E.g., Alibaba 的股票在涨, 你没有预测到, 却卖出了它.</p></li>
+<li><p><span class="math inline">\(\QQ\)</span> quant (Risk-Neutral Probability Measure Quantitative Analyst, 风险中性测度下的量化分析) 关注的是在风险中性测度 (记作 <span class="math inline">\(\QQ\)</span>) 下的资产价格行为. 在这个虚拟的概率空间下, 所有资产的期望收益率等于无风险利率.</p>
+<p>在卖方 (sell side), 正确定价衍生品、避免套利.</p></li>
+</ul>
+</section>
+</section>
+<section class="level2" id="theory-of-asset-pricing">
+<h2 class="anchored" data-anchor-id="theory-of-asset-pricing">Theory of asset pricing</h2>
+<p>Heuristically, pricing is a rule or a map that assigns a (unique, current) value to each (random) payoff/cashflow which can only be realized at the future investment horizon. The collection/universe of all the payoffs at the investment horizon is assumed to be equipped with a vector space structure. In other words, we would be able to add or subtract a payoff from another, and also be able to scale up or down by any (real, positive or negative) scalar. Thus, we can regard pricing as a function or a functional <span class="math inline">\(\Pi\)</span> from the space of (random) payoffs to real numbers:</p>
+<p><span class="math display">\[
+\Pi : \mathcal P \to \R,
+\]</span></p>
+<p>where <span class="math inline">\(\mathcal P\)</span> is space of payoffs at investment horizon.</p>
+<p>A pricing functional <span class="math inline">\(\Pi\)</span> presumably bears the following axioms</p>
+<ul>
+<li>Law of one price</li>
+<li>Monotonicity</li>
+<li>Linearity</li>
+</ul>
+<p>By essentially the Riesz representation theorem, a pricing function/functional, should it exist, can be characterized by the expectation of a (random) payoff weighted by a stochastic discount factor.</p>
+<p>The price of any asset in the universe is given by the an expectation of discounted payoff discounted by a stochastic discount factor.</p>
+<section class="level3" id="note-1">
+<h3 class="anchored" data-anchor-id="note-1">Note</h3>
+<p>In this course we shall explore the modeling of the pricing functional.</p>
+</section>
+</section>
+<section class="level2" id="law-of-one-price">
+<h2 class="anchored" data-anchor-id="law-of-one-price">Law of one price</h2>
+<p>Two payoffs with equal values in all scenarios must have the same price.</p>
+</section>
+<section class="level2" id="monotonicity">
+<h2 class="anchored" data-anchor-id="monotonicity">Monotonicity</h2>
+<p>If the payoff <span class="math inline">\(X\)</span> dominates the payoff <span class="math inline">\(Y\)</span>, i.e., <span class="math inline">\(X &gt; Y\)</span> in any scenario, then the price of <span class="math inline">\(X\)</span> must be higher than that of <span class="math inline">\(Y\)</span>.</p>
+</section>
+<section class="level2" id="linearity">
+<h2 class="anchored" data-anchor-id="linearity">Linearity</h2>
+<p>The price of linear combination of the payoffs <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is the same linear combination of the price of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. That is,</p>
+<p><span class="math display">\[
+\Pi(\alpha X + \beta Y) = \alpha \Pi(X) + \beta \Pi(Y)
+\]</span></p>
+<p>If the pricing function/functional satisfies the axioms, it can be represented as a discounted expectation. Precisely, for a given payoff <span class="math inline">\(X\)</span>, its price is given by</p>
+<p><span class="math display">\[
+\Pi(X) = \Eof{D X}
+\]</span></p>
+<p>where <span class="math inline">\(D\)</span> is a (positive) random variable called <em>stochastic discount factor</em>.</p>
+<section class="level3" id="note-2">
+<h3 class="anchored" data-anchor-id="note-2">Note</h3>
+<p>The <span class="math inline">\(\Eof{D}\)</span> is the price of zero coupon bond since, the payoff of zero coupon bond of face value 1 is <span class="math inline">\(X \equiv 1\)</span>.</p>
+</section>
+</section>
+<section class="level2" id="principle-of-no-arbitrage">
+<h2 class="anchored" data-anchor-id="principle-of-no-arbitrage">Principle of no arbitrage</h2>
+<section class="level3" id="arbitrage-opportunity">
+<h3 class="anchored" data-anchor-id="arbitrage-opportunity">Arbitrage opportunity</h3>
+<p>Intuitively, an <em>arbitrage opportunity</em> is a trade or a trading strategy that have positive payoff at the investment horizon with zero cost currently. In other words, we are able to acquire a financial position, be statically or dynamically, without being required to pay initially for entering the position.</p>
+<p>Any viable financial model should not permit arbitrage opportunity.</p>
+<p>In reality, arbitrage opportunity does exist. However, it disappears very quickly even much quicker now due to the advent of technology, since once it is exploited, sophisticated market participants will quickly take the advantage of it, then the market reacts to it so as to reach a new status without arbitrage opportunity.</p>
+<p>Principle of no arbitrage is the core behind the theory of derivative pricing.</p>
+</section>
+</section>
+<section class="level2" id="fundamental-theorem-of-asset-pricing">
+<h2 class="anchored" data-anchor-id="fundamental-theorem-of-asset-pricing">Fundamental theorem of asset pricing</h2>
+<p>Explanations from <a href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_asset_pricing" rel="noopener noreferrer" target="_blank">Wikipedia</a>.</p>
+<blockquote class="blockquote">
+<p><em>The fundamental theorems of asset pricing (also: of arbitrage, of finance) provide necessary and sufficient conditions for a market to be arbitrage free and for a market to be complete.</em></p>
+</blockquote>
+<p>To be more specific,</p>
+<p><em>In a discrete (i.e. finite state) market, the following hold:</em></p>
+<section class="level3" id="the-first-fundamental-theorem-of-asset-pricing">
+<h3 class="anchored" data-anchor-id="the-first-fundamental-theorem-of-asset-pricing">The First Fundamental Theorem of Asset Pricing</h3>
+<p>A discrete market, on a discrete probability space <span class="math inline">\((\Omega, \cF, \PP)\)</span>, is arbitrage-free if and only if there exists at least one risk neutral probability measure that is equivalent to the original probability measure, <span class="math inline">\(\PP\)</span>.</p>
+</section>
+<section class="level3" id="the-second-fundamental-theorem-of-asset-pricing">
+<h3 class="anchored" data-anchor-id="the-second-fundamental-theorem-of-asset-pricing">The Second Fundamental Theorem of Asset Pricing</h3>
+<p>An arbitrage-free market <span class="math inline">\((S, B)\)</span> consisting of a collection of stocks <span class="math inline">\(S\)</span> and a risk-free bond <span class="math inline">\(B\)</span> is complete if and only if there exists a unique risk-neutral measure that is equivalent to <span class="math inline">\(\PP\)</span> and has numeraire <span class="math inline">\(B\)</span>.</p>
+ 
+<center>
+<span class="original-emphasis">Decentralized Finance and Automated Market Making</span>
+</center>
+
+</section>
+</section>
+<section class="level2" id="decentralized-finance-defi">
+<h2 class="anchored" data-anchor-id="decentralized-finance-defi">Decentralized Finance (DeFi)</h2>
+<p>Quotes from the <a href="https://www.investopedia.com/decentralized-finance-defi-5113835" rel="noopener noreferrer" target="_blank">Investopeida page</a>:</p>
+<blockquote class="blockquote">
+<ul>
+<li><h4 class="anchored" id="what-is-defi">What is DeFi ?</h4>
+<ul>
+<li>an emerging peer-to-peer financial system that uses blockchain and cryptocurrencies to allow people, businesses, or other entities to transact directly with each other.</li>
+<li>The key principle behind DeFi is to remove third parties like banks from the financial system, thereby reducing costs and transaction times.</li>
+<li>In the U.S., the Federal Reserve and Securities and Exchange Commission (SEC) define the rules for centralized financial institutions like banks and brokerages, which consumers rely on to access capital and financial services directly.</li>
+<li>DeFi challenges this centralized financial system by empowering individuals with peer-to-peer transactions.</li>
+</ul></li>
+<li><h4 class="anchored" id="how-does-defi-work">How does DeFi work?</h4>
+<ul>
+<li>Through peer-to-peer financial networks, DeFi uses security protocols, connectivity, software, and hardware advancements.</li>
+<li>This system eliminates intermediaries like banks and other financial service companies. These companies charge businesses and customers for using their services, which are necessary in the current system because it’s the only way to make it work.</li>
+<li>DeFi uses blockchain technology to reduce the need for these intermediaries.</li>
+</ul></li>
+</ul>
+</blockquote>
+</section>
+<section class="level2" id="decentralized-finance-uses">
+<h2 class="anchored" data-anchor-id="decentralized-finance-uses">Decentralized Finance Uses</h2>
+<p>Quotes from the same <a href="https://www.investopedia.com/decentralized-finance-defi-5113835" rel="noopener noreferrer" target="_blank">Investopeida page</a>:</p>
+<blockquote class="blockquote">
+<p>Decentralized finance, originally conceived of as a way to bring financial services like loans and banking to those who don’t have access to them, has morphed into an industry where you can take part in many different sectors or endeavors. Here are a few of the most popular:</p>
+<ul>
+<li>Decentralized exchanges: The top preference for defi app users is accessing decentralized exchanges. Exchanges like Uniswap and PancakeSwap have apps that let you interact with other cryptocurrency users.</li>
+<li>Liquidity providers: Liquidity is the ability to sell assets quickly, a problem many cryptocurrency users have encountered. Liquidity providers are generally pools where users place funds <span class="original-emphasis">(coins or tokens)</span> so exchanges can provide selling <span class="original-emphasis">(trading)</span> opportunities for their users.</li>
+<li>Lending/Yield Farming: There are hundreds of defi apps available that provide lending. Generally, they operate the same way as a liquidity pool, where users lock their funds in a pool and let others borrow them, receiving interest on their loans—called yield farming. Many provide flash loans, where no collateral is required from the borrower.</li>
+<li>Gambling/Prediction Markets: Everyday, millions of dollars in cryptocurrency are used in DeFi gambling and prediction apps like Polymarket, ZKasino, Horse Racing Slot Keno Roulett, Azuro, and JuicyBet. Prediction markets are platforms that let you place bets on the outcome of nearly any event.</li>
+<li>NFTs: The market for non-fungible tokens has cooled somewhat, but they are still popular with niche investors and collectors.</li>
+</ul>
+</blockquote>
+</section>
+<section class="level2" id="automated-market-making">
+<h2 class="anchored" data-anchor-id="automated-market-making">Automated Market Making</h2>
+<section class="level4" id="automatic-market-makers-amms-are">
+<h4 class="anchored" data-anchor-id="automatic-market-makers-amms-are">Automatic Market Makers (AMMs) are</h4>
+<ul>
+<li>Algorithms that power decentralized exchanges (DEXs).</li>
+<li>Replace traditional order books with liquidity pools.</li>
+<li>Use mathematical formulas to determine asset prices.</li>
+</ul>
+</section>
+<section class="level4" id="how-amms-work">
+<h4 class="anchored" data-anchor-id="how-amms-work">How AMMs Work</h4>
+<ul>
+<li>Users provide liquidity (crypto assets) to pools.</li>
+<li>Traders swap directly with the pool’s assets.</li>
+<li>Prices are determined by the ratio of assets within the pool.</li>
+<li>Key Benefits
+<ul>
+<li>Permissionless: Anyone can trade or provide liquidity.</li>
+<li>Automated: No middlemen or order books needed.</li>
+<li>Always Available: 24/7 trading, regardless of market conditions.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section class="level2" id="amm-vs-clob">
+<h2 class="anchored" data-anchor-id="amm-vs-clob">AMM vs CLOB</h2>
+<ul>
+<li><strong>Automated market making</strong> are innovative solutions to the problems of decentralized exchanges. In the years prior to the implementation of AMMs, developers implemented <strong>Decentralized Exchanges</strong> (DEXs) by replicating traditional central limit order books (CLOB) used by centralized exchanges.</li>
+<li>The result was excessive network transaction fees and high latency due to the difficulty in managing and maintaining a huge amount of transactions on the chain. Fortunately, the implementation of AMMs solved the problems of excessive fees and low liquidity.</li>
+</ul>
+</section>
+<section class="level2" id="amm-vs-clob-1">
+<h2 class="anchored" data-anchor-id="amm-vs-clob-1">AMM vs CLOB</h2>
+<p>Compared to CLOBs, AMMs offer some advantages. - Efficient computation. They have minimal storage needs, and matching computations can be done quickly, typically via constant-time closed-from algebraic computations. - In a CLOB, on the other hand, matching engine calculations may involve complex data structures and computations that scale with the number of orders. Thus AMMs are uniquely suited to the severely computation- and storage-constrained environment of the blockchain.</p>
+<ul>
+<li>CLOBs are not well-suited to a long-tail of illiquid assets. This is because they require the participation of active market markers. In contrast, AMMs mainly rely on passive liquidity providers (LPs).</li>
+</ul>
+ 
+<center>
+<span class="original-emphasis">Brief Introduction to Jupyter and Python</span>
+</center>
+
+</section>
+<section class="level2" id="brief-introduction-to-jupyter-notebook-and-python">
+<h2 class="anchored" data-anchor-id="brief-introduction-to-jupyter-notebook-and-python">Brief introduction to Jupyter notebook and Python</h2>
+<p>Online resources</p>
+<ul>
+<li><a href="https://jupyter.org/" rel="noopener noreferrer" target="_blank">Jupyter notebook and Jupyter lab</a></li>
+<li><a href="https://docs.python.org/3/" rel="noopener noreferrer" target="_blank">Python documentation</a></li>
+<li><a href="https://numpy.org/" rel="noopener noreferrer" target="_blank">Numpy</a></li>
+<li><a href="https://scipy.org/" rel="noopener noreferrer" target="_blank">Scipy</a></li>
+<li><a href="https://pandas.pydata.org/" rel="noopener noreferrer" target="_blank">Pandas</a></li>
+</ul>
+<div class="cell" data-execution_count="1" id="cell-28">
+<div class="sourceCode cell-code" id="cb1"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a><span class="dv">78</span><span class="op">+</span><span class="dv">12</span></span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>90</code></pre>
+</div>
+</div>
+<p>For example, this is a markdown cell.<br/>
+Let’s have some fun.</p>
+<p>welcome to beijing</p>
+<div class="cell" data-execution_count="2" id="cell-30">
+<div class="sourceCode cell-code" id="cb3"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="dv">78</span></span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>78</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="3" id="cell-31">
+<div class="sourceCode cell-code" id="cb5"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-hidden="true" href="#cb5-1" tabindex="-1"></a><span class="co"># And this is a code cell</span></span></code></pre></div>
+</div>
+</section>
+<section class="level1" id="head-1">
+<h1>Head 1</h1>
+<section class="level2" id="head-2">
+<h2 class="anchored" data-anchor-id="head-2">Head 2</h2>
+<section class="level3" id="head-3">
+<h3 class="anchored" data-anchor-id="head-3">Head 3</h3>
+<section class="level4" id="head-4">
+<h4 class="anchored" data-anchor-id="head-4">Head 4</h4>
+<p>LaTex we can try to type <span class="math inline">\(\log x \times \cos y\)</span></p>
+<p>Test on integral</p>
+<p><span class="math display">\[ \int_{-\infty}^\infty e^{-\frac{x^2}2} {\rm d}x = \sqrt{2\pi}.\]</span></p>
+<p>This is an example for sum of an infinite series, the Riemann zeta function.</p>
+<p><span class="math display">\[
+\zeta(2) = \sum_{n=1}^\infty \frac1{n^2} = 1 + \frac1{2^2} + \frac1{3^2} + \cdots + \frac1{n^2} + \cdots = \frac{\pi^2}6
+\]</span></p>
+<div class="cell" data-execution_count="5" id="cell-34">
+<div class="sourceCode cell-code" id="cb6"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-hidden="true" href="#cb6-1" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb6-2"><a aria-hidden="true" href="#cb6-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="10" id="cell-35">
+<div class="sourceCode cell-code" id="cb7"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-hidden="true" href="#cb7-1" tabindex="-1"></a><span class="co"># install modules if necessary</span></span>
+<span id="cb7-2"><a aria-hidden="true" href="#cb7-2" tabindex="-1"></a><span class="co"># pip install pandas</span></span>
+<span id="cb7-3"><a aria-hidden="true" href="#cb7-3" tabindex="-1"></a><span class="co"># pip install seaborn</span></span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="6" id="cell-36">
+<div class="sourceCode cell-code" id="cb8"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-hidden="true" href="#cb8-1" tabindex="-1"></a>np.exp(<span class="dv">1</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>np.float64(2.718281828459045)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="7" id="cell-37">
+<div class="sourceCode cell-code" id="cb10"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-hidden="true" href="#cb10-1" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="8" id="cell-38">
+<div class="sourceCode cell-code" id="cb11"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-hidden="true" href="#cb11-1" tabindex="-1"></a>np.exp(<span class="dv">1</span>), np.log(np.exp(<span class="dv">1</span>))</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>(np.float64(2.718281828459045), np.float64(1.0))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="9" id="cell-39">
+<div class="sourceCode cell-code" id="cb13"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-hidden="true" href="#cb13-1" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> exp</span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="10" id="cell-40">
+<div class="sourceCode cell-code" id="cb14"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-hidden="true" href="#cb14-1" tabindex="-1"></a>exp(<span class="dv">1</span>), np.exp(<span class="dv">1</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<pre><code>(np.float64(2.718281828459045), np.float64(2.718281828459045))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="11" id="cell-41">
+<div class="sourceCode cell-code" id="cb16"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-hidden="true" href="#cb16-1" tabindex="-1"></a><span class="co"># import modules that will be commonly used in the course</span></span>
+<span id="cb16-2"><a aria-hidden="true" href="#cb16-2" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np </span>
+<span id="cb16-3"><a aria-hidden="true" href="#cb16-3" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb16-4"><a aria-hidden="true" href="#cb16-4" tabindex="-1"></a><span class="im">from</span> numpy <span class="im">import</span> exp, log, sqrt</span>
+<span id="cb16-5"><a aria-hidden="true" href="#cb16-5" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb16-6"><a aria-hidden="true" href="#cb16-6" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm, t</span>
+<span id="cb16-7"><a aria-hidden="true" href="#cb16-7" tabindex="-1"></a><span class="im">import</span> scipy.stats <span class="im">as</span> ss</span>
+<span id="cb16-8"><a aria-hidden="true" href="#cb16-8" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="12" id="cell-42">
+<div class="sourceCode cell-code" id="cb17"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-hidden="true" href="#cb17-1" tabindex="-1"></a>exp(<span class="dv">0</span>), np.exp(<span class="dv">0</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<pre><code>(np.float64(1.0), np.float64(1.0))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="13" id="cell-43">
+<div class="sourceCode cell-code" id="cb19"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-hidden="true" href="#cb19-1" tabindex="-1"></a>x<span class="op">=</span><span class="dv">6</span></span>
+<span id="cb19-2"><a aria-hidden="true" href="#cb19-2" tabindex="-1"></a>x</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<pre><code>6</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="14" id="cell-44">
+<div class="sourceCode cell-code" id="cb21"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-hidden="true" href="#cb21-1" tabindex="-1"></a><span class="co"># list</span></span>
+<span id="cb21-2"><a aria-hidden="true" href="#cb21-2" tabindex="-1"></a>tickers <span class="op">=</span> [<span class="st">'aapl'</span>, <span class="st">'goog'</span>, <span class="st">'spx'</span>]</span>
+<span id="cb21-3"><a aria-hidden="true" href="#cb21-3" tabindex="-1"></a></span>
+<span id="cb21-4"><a aria-hidden="true" href="#cb21-4" tabindex="-1"></a><span class="co"># tuple</span></span>
+<span id="cb21-5"><a aria-hidden="true" href="#cb21-5" tabindex="-1"></a>prices <span class="op">=</span> (<span class="dv">140</span>, <span class="dv">600</span>, <span class="dv">4500</span>)</span>
+<span id="cb21-6"><a aria-hidden="true" href="#cb21-6" tabindex="-1"></a></span>
+<span id="cb21-7"><a aria-hidden="true" href="#cb21-7" tabindex="-1"></a><span class="co"># dict/dictionary</span></span>
+<span id="cb21-8"><a aria-hidden="true" href="#cb21-8" tabindex="-1"></a>stocks <span class="op">=</span> {<span class="st">'ticker'</span>: tickers, <span class="st">'price'</span>: prices}</span>
+<span id="cb21-9"><a aria-hidden="true" href="#cb21-9" tabindex="-1"></a>stocks</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>{'ticker': ['aapl', 'goog', 'spx'], 'price': (140, 600, 4500)}</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="15" id="cell-45">
+<div class="sourceCode cell-code" id="cb23"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-hidden="true" href="#cb23-1" tabindex="-1"></a>stocks[<span class="st">'ticker'</span>], stocks[<span class="st">'price'</span>]</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<pre><code>(['aapl', 'goog', 'spx'], (140, 600, 4500))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="16" id="cell-46">
+<div class="sourceCode cell-code" id="cb25"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-hidden="true" href="#cb25-1" tabindex="-1"></a><span class="co"># present data as a pandas.DataFrame</span></span>
+<span id="cb25-2"><a aria-hidden="true" href="#cb25-2" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({<span class="st">'ticker'</span>: tickers, <span class="st">'price'</span>: prices})</span>
+<span id="cb25-3"><a aria-hidden="true" href="#cb25-3" tabindex="-1"></a>df</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<div>
+<div class="table-scroll" tabindex="0"><table class="dataframe caption-top table table-sm table-striped small" data-border="1" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>aapl</td>
+<td>140</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>goog</td>
+<td>600</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>spx</td>
+<td>4500</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="17" id="cell-47">
+<div class="sourceCode cell-code" id="cb26"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-hidden="true" href="#cb26-1" tabindex="-1"></a><span class="co"># add a column to pandas.DataFrame</span></span>
+<span id="cb26-2"><a aria-hidden="true" href="#cb26-2" tabindex="-1"></a>df[<span class="st">'index'</span>] <span class="op">=</span> (<span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">9</span>)</span>
+<span id="cb26-3"><a aria-hidden="true" href="#cb26-3" tabindex="-1"></a>df</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<div>
+<div class="table-scroll" tabindex="0"><table class="dataframe caption-top table table-sm table-striped small" data-border="1" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">index</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>aapl</td>
+<td>140</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>goog</td>
+<td>600</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>spx</td>
+<td>4500</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="18" id="cell-48">
+<div class="sourceCode cell-code" id="cb27"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-hidden="true" href="#cb27-1" tabindex="-1"></a><span class="co"># concatenate lists</span></span>
+<span id="cb27-2"><a aria-hidden="true" href="#cb27-2" tabindex="-1"></a>taiho <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">2</span>, <span class="st">'this is a string'</span>]</span>
+<span id="cb27-3"><a aria-hidden="true" href="#cb27-3" tabindex="-1"></a><span class="bu">print</span>(taiho)</span>
+<span id="cb27-4"><a aria-hidden="true" href="#cb27-4" tabindex="-1"></a>taiho <span class="op">+=</span> [<span class="dv">90</span>]</span>
+<span id="cb27-5"><a aria-hidden="true" href="#cb27-5" tabindex="-1"></a><span class="bu">print</span>(taiho)</span>
+<span id="cb27-6"><a aria-hidden="true" href="#cb27-6" tabindex="-1"></a><span class="bu">print</span>([<span class="st">'bye'</span>] <span class="op">+</span> taiho <span class="op">+</span> [<span class="st">'hello'</span>])</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[3, 2, 'this is a string']
+[3, 2, 'this is a string', 90]
+['bye', 3, 2, 'this is a string', 90, 'hello']</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="19" id="cell-49">
+<div class="sourceCode cell-code" id="cb29"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-hidden="true" href="#cb29-1" tabindex="-1"></a>np.identity(<span class="dv">3</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<pre><code>array([[1., 0., 0.],
+       [0., 1., 0.],
+       [0., 0., 1.]])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="20" id="cell-50">
+<div class="sourceCode cell-code" id="cb31"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-hidden="true" href="#cb31-1" tabindex="-1"></a><span class="co"># matrix mulplications</span></span>
+<span id="cb31-2"><a aria-hidden="true" href="#cb31-2" tabindex="-1"></a>A <span class="op">=</span> np.identity(<span class="dv">4</span>)</span>
+<span id="cb31-3"><a aria-hidden="true" href="#cb31-3" tabindex="-1"></a><span class="co">#A</span></span>
+<span id="cb31-4"><a aria-hidden="true" href="#cb31-4" tabindex="-1"></a><span class="bu">print</span>(A)</span>
+<span id="cb31-5"><a aria-hidden="true" href="#cb31-5" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">2</span><span class="op">*</span>A) </span>
+<span id="cb31-6"><a aria-hidden="true" href="#cb31-6" tabindex="-1"></a><span class="dv">2</span><span class="op">*</span>A <span class="op">+</span> <span class="dv">1</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[1. 0. 0. 0.]
+ [0. 1. 0. 0.]
+ [0. 0. 1. 0.]
+ [0. 0. 0. 1.]]
+[[2. 0. 0. 0.]
+ [0. 2. 0. 0.]
+ [0. 0. 2. 0.]
+ [0. 0. 0. 2.]]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<pre><code>array([[3., 1., 1., 1.],
+       [1., 3., 1., 1.],
+       [1., 1., 3., 1.],
+       [1., 1., 1., 3.]])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="21" id="cell-51">
+<div class="sourceCode cell-code" id="cb34"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a aria-hidden="true" href="#cb34-1" tabindex="-1"></a>B <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
+<span id="cb34-2"><a aria-hidden="true" href="#cb34-2" tabindex="-1"></a>c <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]</span>
+<span id="cb34-3"><a aria-hidden="true" href="#cb34-3" tabindex="-1"></a><span class="bu">print</span>(B <span class="op">+</span> c)</span>
+<span id="cb34-4"><a aria-hidden="true" href="#cb34-4" tabindex="-1"></a>np.array(B) <span class="op">+</span> np.array(c)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1, 2, 3, 4, 5, 6]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>array([5, 7, 9])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="22" id="cell-52">
+<div class="sourceCode cell-code" id="cb37"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a aria-hidden="true" href="#cb37-1" tabindex="-1"></a>f <span class="op">=</span> <span class="kw">lambda</span> x: <span class="dv">2</span><span class="op">*</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb37-2"><a aria-hidden="true" href="#cb37-2" tabindex="-1"></a>[f(i) <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">9</span>)]</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<pre><code>[1, 3, 9, 19, 33, 51, 73, 99, 129]</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="23" id="cell-53">
+<div class="sourceCode cell-code" id="cb39"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a aria-hidden="true" href="#cb39-1" tabindex="-1"></a>f(np.arange(<span class="dv">9</span>))</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<pre><code>array([  1,   3,   9,  19,  33,  51,  73,  99, 129])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="24" id="cell-54">
+<div class="sourceCode cell-code" id="cb41"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a aria-hidden="true" href="#cb41-1" tabindex="-1"></a>np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">10</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="24">
+<pre><code>array([0.        , 0.11111111, 0.22222222, 0.33333333, 0.44444444,
+       0.55555556, 0.66666667, 0.77777778, 0.88888889, 1.        ])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="25" id="cell-55">
+<div class="sourceCode cell-code" id="cb43"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a aria-hidden="true" href="#cb43-1" tabindex="-1"></a>np.arange(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.1</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="25">
+<pre><code>array([0. , 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="26" id="cell-56">
+<div class="sourceCode cell-code" id="cb45"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a aria-hidden="true" href="#cb45-1" tabindex="-1"></a>B <span class="op">=</span> np.arange(<span class="dv">16</span>)</span>
+<span id="cb45-2"><a aria-hidden="true" href="#cb45-2" tabindex="-1"></a><span class="bu">print</span>(B)</span>
+<span id="cb45-3"><a aria-hidden="true" href="#cb45-3" tabindex="-1"></a>B <span class="op">=</span> np.arange(<span class="dv">16</span>).reshape(<span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb45-4"><a aria-hidden="true" href="#cb45-4" tabindex="-1"></a>B</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[ 0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<pre><code>array([[ 0,  1,  2,  3],
+       [ 4,  5,  6,  7],
+       [ 8,  9, 10, 11],
+       [12, 13, 14, 15]])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="27" id="cell-57">
+<div class="sourceCode cell-code" id="cb48"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a aria-hidden="true" href="#cb48-1" tabindex="-1"></a>A, B</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="27">
+<pre><code>(array([[1., 0., 0., 0.],
+        [0., 1., 0., 0.],
+        [0., 0., 1., 0.],
+        [0., 0., 0., 1.]]),
+ array([[ 0,  1,  2,  3],
+        [ 4,  5,  6,  7],
+        [ 8,  9, 10, 11],
+        [12, 13, 14, 15]]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="28" id="cell-58">
+<div class="sourceCode cell-code" id="cb50"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a aria-hidden="true" href="#cb50-1" tabindex="-1"></a>d <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>])</span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="29" id="cell-59">
+<div class="sourceCode cell-code" id="cb51"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a aria-hidden="true" href="#cb51-1" tabindex="-1"></a>A, d</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="29">
+<pre><code>(array([[1., 0., 0., 0.],
+        [0., 1., 0., 0.],
+        [0., 0., 1., 0.],
+        [0., 0., 0., 1.]]),
+ array([3, 1, 4]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="30" id="cell-60">
+<div class="sourceCode cell-code" id="cb53"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a aria-hidden="true" href="#cb53-1" tabindex="-1"></a>A<span class="op">*</span>d</span></code></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">ValueError</span>                                Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[30]</span><span class="ansi-green-fg">, line 1</span>
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">1</span> <span class="ansi-yellow-bg">A</span><span class="ansi-yellow-bg">*</span><span class="ansi-yellow-bg">d</span>
+
+<span class="ansi-red-fg">ValueError</span>: operands could not be broadcast together with shapes (4,4) (3,) </pre>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="31" id="cell-61">
+<div class="sourceCode cell-code" id="cb54"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a aria-hidden="true" href="#cb54-1" tabindex="-1"></a>B</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="31">
+<pre><code>array([[ 0,  1,  2,  3],
+       [ 4,  5,  6,  7],
+       [ 8,  9, 10, 11],
+       [12, 13, 14, 15]])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="33" id="cell-62">
+<div class="sourceCode cell-code" id="cb56"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a aria-hidden="true" href="#cb56-1" tabindex="-1"></a><span class="co"># entrywise multiplication, if they have the same shape</span></span>
+<span id="cb56-2"><a aria-hidden="true" href="#cb56-2" tabindex="-1"></a><span class="bu">print</span>(A<span class="op">*</span>B)</span>
+<span id="cb56-3"><a aria-hidden="true" href="#cb56-3" tabindex="-1"></a></span>
+<span id="cb56-4"><a aria-hidden="true" href="#cb56-4" tabindex="-1"></a><span class="co"># matrix multiplication, if they are conformable</span></span>
+<span id="cb56-5"><a aria-hidden="true" href="#cb56-5" tabindex="-1"></a>A.dot(B), B.dot(A)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[ 0.  0.  0.  0.]
+ [ 0.  5.  0.  0.]
+ [ 0.  0. 10.  0.]
+ [ 0.  0.  0. 15.]]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="33">
+<pre><code>(array([[ 0.,  1.,  2.,  3.],
+        [ 4.,  5.,  6.,  7.],
+        [ 8.,  9., 10., 11.],
+        [12., 13., 14., 15.]]),
+ array([[ 0.,  1.,  2.,  3.],
+        [ 4.,  5.,  6.,  7.],
+        [ 8.,  9., 10., 11.],
+        [12., 13., 14., 15.]]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="34" id="cell-63">
+<div class="sourceCode cell-code" id="cb59"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a aria-hidden="true" href="#cb59-1" tabindex="-1"></a>vv, ww <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">4</span>]), np.array([<span class="dv">3</span>, <span class="dv">4</span>])</span>
+<span id="cb59-2"><a aria-hidden="true" href="#cb59-2" tabindex="-1"></a><span class="dv">2</span><span class="op">*</span>vv <span class="op">+</span> <span class="dv">1</span>, ww</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="34">
+<pre><code>(array([3, 5, 9]), array([3, 4]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="35" id="cell-64">
+<div class="sourceCode cell-code" id="cb61"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a aria-hidden="true" href="#cb61-1" tabindex="-1"></a>c <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">5</span>)</span>
+<span id="cb61-2"><a aria-hidden="true" href="#cb61-2" tabindex="-1"></a>c</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="35">
+<pre><code>array([1, 2, 3, 4])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="36" id="cell-65">
+<div class="sourceCode cell-code" id="cb63"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a aria-hidden="true" href="#cb63-1" tabindex="-1"></a>c, B</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="36">
+<pre><code>(array([1, 2, 3, 4]),
+ array([[ 0,  1,  2,  3],
+        [ 4,  5,  6,  7],
+        [ 8,  9, 10, 11],
+        [12, 13, 14, 15]]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="33" id="cell-66">
+<div class="sourceCode cell-code" id="cb65"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a aria-hidden="true" href="#cb65-1" tabindex="-1"></a>c <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">5</span>)</span>
+<span id="cb65-2"><a aria-hidden="true" href="#cb65-2" tabindex="-1"></a>c</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="33">
+<pre><code>array([1, 2, 3, 4])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="51" id="cell-67">
+<div class="sourceCode cell-code" id="cb67"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a aria-hidden="true" href="#cb67-1" tabindex="-1"></a>c, B</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="51">
+<pre><code>(array([1, 2, 3, 4]),
+ array([[ 0,  1,  2,  3],
+        [ 4,  5,  6,  7],
+        [ 8,  9, 10, 11],
+        [12, 13, 14, 15]]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="52" id="cell-68">
+<div class="sourceCode cell-code" id="cb69"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a aria-hidden="true" href="#cb69-1" tabindex="-1"></a>c<span class="op">*</span>B</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="52">
+<pre><code>array([[ 0,  2,  6, 12],
+       [ 4, 10, 18, 28],
+       [ 8, 18, 30, 44],
+       [12, 26, 42, 60]])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="53" id="cell-69">
+<div class="sourceCode cell-code" id="cb71"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a aria-hidden="true" href="#cb71-1" tabindex="-1"></a>c.dot(B)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="53">
+<pre><code>array([ 80,  90, 100, 110])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="54" id="cell-70">
+<div class="sourceCode cell-code" id="cb73"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a aria-hidden="true" href="#cb73-1" tabindex="-1"></a>B.dot(c)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="54">
+<pre><code>array([ 20,  60, 100, 140])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="35" id="cell-71">
+<div class="sourceCode cell-code" id="cb75"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a aria-hidden="true" href="#cb75-1" tabindex="-1"></a>c[<span class="dv">3</span>], B[<span class="dv">1</span>,<span class="dv">1</span>]</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="35">
+<pre><code>(4, 5)</code></pre>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section class="level2" id="numpy.arange-vs-numpy.linspace">
+<h2 class="anchored" data-anchor-id="numpy.arange-vs-numpy.linspace"><code>numpy.arange</code> vs <code>numpy.linspace</code></h2>
+<div class="cell" data-execution_count="56" id="cell-73">
+<div class="sourceCode cell-code" id="cb77"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb77-1"><a aria-hidden="true" href="#cb77-1" tabindex="-1"></a><span class="bu">print</span>(np.arange(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.1</span>))</span>
+<span id="cb77-2"><a aria-hidden="true" href="#cb77-2" tabindex="-1"></a>np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">10</span>)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0.  0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="56">
+<pre><code>array([0.        , 0.11111111, 0.22222222, 0.33333333, 0.44444444,
+       0.55555556, 0.66666667, 0.77777778, 0.88888889, 1.        ])</code></pre>
+</div>
+</div>
+</section>
+<section class="level2" id="probability-distributions-in-scipy.stats">
+<h2 class="anchored" data-anchor-id="probability-distributions-in-scipy.stats">Probability distributions in <code>scipy.stats</code></h2>
+<ul>
+<li>Distributions
+<ul>
+<li><code>norm</code> for normal distribution</li>
+<li><code>expon</code> for exponential distribution</li>
+<li><code>f</code> for <span class="math inline">\(F\)</span>-distribution</li>
+<li><code>t</code> for <span class="math inline">\(t\)</span>-distribution</li>
+<li><code>chi2</code> for <span class="math inline">\(\chi^2\)</span></li>
+</ul></li>
+<li>Methods
+<ul>
+<li><code>cdf</code> for cumulative distribution function</li>
+<li><code>pdf</code> for probability density function</li>
+<li><code>rvs</code> for random samples</li>
+<li><code>ppf</code> for percentile/quantile function</li>
+<li><code>sf</code> for survival function</li>
+</ul></li>
+</ul>
+<div class="cell" data-execution_count="37" id="cell-75">
+<div class="sourceCode cell-code" id="cb80"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a aria-hidden="true" href="#cb80-1" tabindex="-1"></a>c</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="37">
+<pre><code>array([1, 2, 3, 4])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="38" id="cell-76">
+<div class="sourceCode cell-code" id="cb82"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a aria-hidden="true" href="#cb82-1" tabindex="-1"></a>ss.expon.ppf(<span class="dv">0</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="38">
+<pre><code>np.float64(0.0)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="39" id="cell-77">
+<div class="sourceCode cell-code" id="cb84"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a aria-hidden="true" href="#cb84-1" tabindex="-1"></a>ss.expon.ppf(<span class="fl">0.75</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="39">
+<pre><code>np.float64(1.3862943611198906)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="40" id="cell-78">
+<div class="sourceCode cell-code" id="cb86"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a aria-hidden="true" href="#cb86-1" tabindex="-1"></a><span class="co"># set random seed for reproducing the same result</span></span>
+<span id="cb86-2"><a aria-hidden="true" href="#cb86-2" tabindex="-1"></a><span class="co">#np.random.seed(1414)</span></span>
+<span id="cb86-3"><a aria-hidden="true" href="#cb86-3" tabindex="-1"></a>ss.norm.rvs(size<span class="op">=</span><span class="dv">100</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="40">
+<pre><code>array([ 1.90500963e+00, -9.26189353e-01,  2.59899601e-02, -3.88504372e-02,
+       -4.99088973e-01, -3.28268840e-01, -9.02064852e-01, -1.12596435e+00,
+       -5.82834299e-01,  6.87782748e-01, -1.58545821e+00, -1.02809283e+00,
+        2.23827542e-01,  1.11105370e+00, -7.62913181e-01, -9.50884319e-02,
+        3.41188487e-01,  6.23140174e-01, -8.26578120e-01,  2.24530170e+00,
+        1.95859043e+00, -7.95248922e-01, -4.33296750e-01, -8.46815528e-01,
+        1.21972014e-01,  2.56056794e+00,  1.28634181e+00,  1.58244716e+00,
+        1.53643255e+00, -9.02912788e-01, -6.81755257e-01,  1.25675463e+00,
+       -3.22728800e-01, -2.23427113e-01,  9.37736522e-01,  1.84954428e-01,
+       -1.47368965e+00,  5.13991467e-01, -7.38149140e-01,  1.28392808e-01,
+       -2.58651738e-01, -9.77344921e-01, -1.90288421e+00,  1.98369021e-01,
+        8.24466724e-01, -1.03827555e+00,  1.80616310e+00, -1.37742816e+00,
+       -4.07164649e-01, -1.95352299e+00, -1.05000140e+00,  1.02700912e+00,
+        5.40498556e-01, -2.82708805e-01, -2.87597562e-01, -8.41689373e-01,
+        5.93505669e-02,  4.53903314e-01, -1.15212311e+00, -5.69057683e-01,
+       -2.37658188e-01,  1.10694851e+00, -5.46694151e-01, -2.82575234e-01,
+        1.09209917e-01, -1.66039357e-01, -2.41407120e-01,  5.78674565e-01,
+       -4.78640827e-01, -1.44091328e+00, -1.26918381e+00,  1.31760542e+00,
+       -9.97741445e-01, -8.34399700e-01, -7.37834400e-01,  2.59507750e+00,
+       -3.45976692e-01, -8.36221569e-01,  3.00247725e-02, -9.12115482e-01,
+       -5.11351475e-01, -2.22029626e-01,  3.77572064e-01, -8.23316424e-04,
+        4.47546024e-01,  5.37300771e-01,  5.65936543e-03,  6.33369379e-01,
+       -6.42294255e-01, -6.51539813e-01,  1.66518313e+00, -1.13719462e+00,
+       -1.28257270e-01,  2.05714889e+00, -3.50942579e-01, -2.11867973e-01,
+        1.81174643e+00, -1.17653604e+00, -1.23539063e+00,  9.21296346e-01])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="41" id="cell-79">
+<div class="sourceCode cell-code" id="cb88"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a aria-hidden="true" href="#cb88-1" tabindex="-1"></a><span class="co"># restructure in to a matrix</span></span>
+<span id="cb88-2"><a aria-hidden="true" href="#cb88-2" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
+<span id="cb88-3"><a aria-hidden="true" href="#cb88-3" tabindex="-1"></a>x <span class="op">=</span> norm.rvs(size<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb88-4"><a aria-hidden="true" href="#cb88-4" tabindex="-1"></a>x.reshape(<span class="dv">5</span>, <span class="dv">2</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="41">
+<pre><code>array([[ 1.76405235,  0.40015721],
+       [ 0.97873798,  2.2408932 ],
+       [ 1.86755799, -0.97727788],
+       [ 0.95008842, -0.15135721],
+       [-0.10321885,  0.4105985 ]])</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="42" id="cell-80">
+<div class="sourceCode cell-code" id="cb90"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a aria-hidden="true" href="#cb90-1" tabindex="-1"></a>x <span class="op">=</span> ss.chi2.rvs(size<span class="op">=</span><span class="dv">1000</span>, df<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb90-2"><a aria-hidden="true" href="#cb90-2" tabindex="-1"></a>x.std()</span>
+<span id="cb90-3"><a aria-hidden="true" href="#cb90-3" tabindex="-1"></a><span class="co">#x.mean(), x.std()</span></span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="42">
+<pre><code>np.float64(2.272882482740998)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="43" id="cell-81">
+<div class="sourceCode cell-code" id="cb92"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb92-1"><a aria-hidden="true" href="#cb92-1" tabindex="-1"></a>x <span class="op">=</span> norm.rvs(size<span class="op">=</span><span class="dv">10000</span>)</span>
+<span id="cb92-2"><a aria-hidden="true" href="#cb92-2" tabindex="-1"></a>x.mean(), x.std()</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="43">
+<pre><code>(np.float64(-0.00694190524278084), np.float64(1.0016440451939277))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="40" id="cell-82">
+<div class="sourceCode cell-code" id="cb94"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb94-1"><a aria-hidden="true" href="#cb94-1" tabindex="-1"></a><span class="co"># t distribution</span></span>
+<span id="cb94-2"><a aria-hidden="true" href="#cb94-2" tabindex="-1"></a>x <span class="op">=</span> ss.t.rvs(size<span class="op">=</span><span class="dv">20</span>, df<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb94-3"><a aria-hidden="true" href="#cb94-3" tabindex="-1"></a>x <span class="op">=</span> x.reshape(<span class="dv">5</span>, <span class="dv">4</span>)</span>
+<span id="cb94-4"><a aria-hidden="true" href="#cb94-4" tabindex="-1"></a>x.std(axis<span class="op">=</span><span class="dv">0</span>), x.mean(axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="40">
+<pre><code>(array([1.37879318, 0.90832706, 0.54941869, 1.06259522]),
+ array([-0.25745669, -1.00116667,  0.49639331, -0.14980356,  0.09080126]))</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="41" id="cell-83">
+<div class="sourceCode cell-code" id="cb96"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a aria-hidden="true" href="#cb96-1" tabindex="-1"></a><span class="co"># set seed for reproducing the same result</span></span>
+<span id="cb96-2"><a aria-hidden="true" href="#cb96-2" tabindex="-1"></a>np.random.seed(<span class="dv">3141</span>)</span>
+<span id="cb96-3"><a aria-hidden="true" href="#cb96-3" tabindex="-1"></a>A <span class="op">=</span> ss.t.rvs(size<span class="op">=</span><span class="dv">50</span>, df<span class="op">=</span><span class="dv">3</span>).reshape(<span class="dv">10</span>, <span class="dv">5</span>)</span>
+<span id="cb96-4"><a aria-hidden="true" href="#cb96-4" tabindex="-1"></a><span class="bu">print</span>(A)</span>
+<span id="cb96-5"><a aria-hidden="true" href="#cb96-5" tabindex="-1"></a></span>
+<span id="cb96-6"><a aria-hidden="true" href="#cb96-6" tabindex="-1"></a><span class="co"># columns means, row means, mean</span></span>
+<span id="cb96-7"><a aria-hidden="true" href="#cb96-7" tabindex="-1"></a>A.mean(axis<span class="op">=</span><span class="dv">0</span>), A.mean(axis<span class="op">=</span><span class="dv">1</span>), A.mean(), A[<span class="dv">0</span>,:].mean(), A[:,<span class="dv">1</span>].mean()</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[[ 0.38460161  0.30557167  0.98733417 -0.91383565  0.29287735]
+ [-4.80767259  1.75715301  0.56930703 -0.18584678 -0.27178843]
+ [-2.22506467  0.75044717  0.64565414 -6.61192184  0.52245651]
+ [-3.9920851  -0.09520588 -1.13886262  0.10359085  0.98480259]
+ [ 1.14992001 -0.0721649   1.11039801 -1.2657385   0.24885729]
+ [ 0.83122811  1.1900472   2.20384757  0.241097    0.7355704 ]
+ [ 0.35649725 -0.05568609  0.91596184  0.57625402 -1.13201945]
+ [-0.33241969 -0.86425951  0.70613486  0.58578441  0.83649889]
+ [-3.05161328 -0.12689271 -0.95750987  0.43748489 -0.01460354]
+ [ 0.91656328  0.61010723 -1.11239471 -0.96544386 -0.38342567]]</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="41">
+<pre><code>(array([-1.07700451,  0.33991172,  0.39298704, -0.79985755,  0.18192259]),
+ array([ 0.21130983, -0.58776955, -1.38368574, -0.82755203,  0.23425438,
+         1.04035806,  0.13220151,  0.18634779, -0.7426269 , -0.18691875]),
+ -0.19240813934357784,
+ 0.21130982710311189,
+ 0.3399117196808371)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="42" id="cell-84">
+<div class="sourceCode cell-code" id="cb99"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb99-1"><a aria-hidden="true" href="#cb99-1" tabindex="-1"></a>A.std(axis<span class="op">=</span><span class="dv">0</span>), A.std(axis<span class="op">=</span><span class="dv">1</span>), A.std()</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="42">
+<pre><code>(array([2.1202166 , 0.71816393, 1.05120007, 2.04105521, 0.61667702]),
+ array([0.61866546, 2.23188063, 2.8407215 , 1.72041687, 0.88883698,
+        0.65598228, 0.70644573, 0.66713118, 1.23930652, 0.81904152]),
+ 1.5861889765952781)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="99" id="cell-85">
+<div class="sourceCode cell-code" id="cb101"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a aria-hidden="true" href="#cb101-1" tabindex="-1"></a>f(<span class="fl">3.14</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="99">
+<pre><code>0.0015926529164868282</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="44" id="cell-86">
+<div class="sourceCode cell-code" id="cb103"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a aria-hidden="true" href="#cb103-1" tabindex="-1"></a><span class="co"># plot graph of a function</span></span>
+<span id="cb103-2"><a aria-hidden="true" href="#cb103-2" tabindex="-1"></a>f <span class="op">=</span> <span class="kw">lambda</span> x: np.sin(x)</span>
+<span id="cb103-3"><a aria-hidden="true" href="#cb103-3" tabindex="-1"></a>g <span class="op">=</span> <span class="kw">lambda</span> x: np.sin(x <span class="op">-</span> np.pi<span class="op">/</span><span class="dv">6</span>)</span>
+<span id="cb103-4"><a aria-hidden="true" href="#cb103-4" tabindex="-1"></a>h <span class="op">=</span> <span class="kw">lambda</span> x: np.sin(x <span class="op">-</span> np.pi<span class="op">/</span><span class="dv">4</span>)</span>
+<span id="cb103-5"><a aria-hidden="true" href="#cb103-5" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span><span class="op">*</span>np.pi, <span class="dv">200</span>)</span>
+<span id="cb103-6"><a aria-hidden="true" href="#cb103-6" tabindex="-1"></a></span>
+<span id="cb103-7"><a aria-hidden="true" href="#cb103-7" tabindex="-1"></a><span class="co"># plot</span></span>
+<span id="cb103-8"><a aria-hidden="true" href="#cb103-8" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb103-9"><a aria-hidden="true" href="#cb103-9" tabindex="-1"></a>plt.plot(x, f(x), <span class="st">'r'</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">'$y = f(x)$'</span>)</span>
+<span id="cb103-10"><a aria-hidden="true" href="#cb103-10" tabindex="-1"></a>plt.plot(x, g(x), <span class="st">'k--'</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">'$y = g(x)$'</span>)</span>
+<span id="cb103-11"><a aria-hidden="true" href="#cb103-11" tabindex="-1"></a>plt.plot(x, h(x), <span class="st">'b-.'</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">'$y = h(x)$'</span>)</span>
+<span id="cb103-12"><a aria-hidden="true" href="#cb103-12" tabindex="-1"></a>plt.xlabel(<span class="st">'$x$'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb103-13"><a aria-hidden="true" href="#cb103-13" tabindex="-1"></a>plt.ylabel(<span class="st">'$y$'</span>, fontsize<span class="op">=</span><span class="dv">25</span>)</span>
+<span id="cb103-14"><a aria-hidden="true" href="#cb103-14" tabindex="-1"></a><span class="co">#plt.ylabel('$y$', fontsize=12)</span></span>
+<span id="cb103-15"><a aria-hidden="true" href="#cb103-15" tabindex="-1"></a><span class="co">#plt.title('Whatever the Title', fontsize=15)</span></span>
+<span id="cb103-16"><a aria-hidden="true" href="#cb103-16" tabindex="-1"></a>plt.grid()</span>
+<span id="cb103-17"><a aria-hidden="true" href="#cb103-17" tabindex="-1"></a><span class="co">#plt.legend();</span></span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Graphs of the functions f, g, and h" class="img-fluid figure-img" decoding="async" src="assets/figures/1-cell-55-output-1.png"/></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="46" id="cell-87">
+<div class="sourceCode cell-code" id="cb104"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a aria-hidden="true" href="#cb104-1" tabindex="-1"></a><span class="co"># examples for histogram</span></span>
+<span id="cb104-2"><a aria-hidden="true" href="#cb104-2" tabindex="-1"></a><span class="co"># set seed</span></span>
+<span id="cb104-3"><a aria-hidden="true" href="#cb104-3" tabindex="-1"></a>np.random.seed(<span class="dv">2718</span>)</span>
+<span id="cb104-4"><a aria-hidden="true" href="#cb104-4" tabindex="-1"></a>sample <span class="op">=</span> pd.DataFrame(norm.rvs(size<span class="op">=</span><span class="bu">int</span>(<span class="fl">5e4</span>)))</span>
+<span id="cb104-5"><a aria-hidden="true" href="#cb104-5" tabindex="-1"></a>sample.head(<span class="dv">10</span>), sample.tail(<span class="dv">10</span>)</span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="46">
+<pre><code>(          0
+ 0  1.722518
+ 1 -0.626257
+ 2 -3.533687
+ 3  0.716898
+ 4  1.353317
+ 5  1.603105
+ 6  0.501179
+ 7  0.748855
+ 8 -1.790165
+ 9  0.533090,
+               0
+ 49990  0.004426
+ 49991  0.235329
+ 49992 -0.188821
+ 49993 -0.183680
+ 49994  0.475978
+ 49995 -1.139552
+ 49996 -0.162364
+ 49997 -0.355614
+ 49998 -0.793454
+ 49999  1.334050)</code></pre>
+</div>
+</div>
+<div class="cell" data-execution_count="47" id="cell-88">
+<div class="sourceCode cell-code" id="cb106"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a aria-hidden="true" href="#cb106-1" tabindex="-1"></a>sample.describe().transpose()</span>
+<span id="cb106-2"><a aria-hidden="true" href="#cb106-2" tabindex="-1"></a><span class="co">#sample.describe().transpose()</span></span></code></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="47">
+<div>
+<div class="table-scroll" tabindex="0"><table class="dataframe caption-top table table-sm table-striped small" data-border="1" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">count</th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">std</th>
+<th data-quarto-table-cell-role="th">min</th>
+<th data-quarto-table-cell-role="th">25%</th>
+<th data-quarto-table-cell-role="th">50%</th>
+<th data-quarto-table-cell-role="th">75%</th>
+<th data-quarto-table-cell-role="th">max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>50000.0</td>
+<td>0.000345</td>
+<td>1.002402</td>
+<td>-4.568631</td>
+<td>-0.675698</td>
+<td>0.006211</td>
+<td>0.681126</td>
+<td>4.001952</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="48" id="cell-89">
+<div class="sourceCode cell-code" id="cb107"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a aria-hidden="true" href="#cb107-1" tabindex="-1"></a><span class="co"># generate random samples from standard normal</span></span>
+<span id="cb107-2"><a aria-hidden="true" href="#cb107-2" tabindex="-1"></a>sample <span class="op">=</span> pd.DataFrame(norm.rvs(size<span class="op">=</span><span class="bu">int</span>(<span class="fl">5e4</span>))) <span class="co"># 1e5 = 10^5, 1e3 = 10^3 = 1000</span></span>
+<span id="cb107-3"><a aria-hidden="true" href="#cb107-3" tabindex="-1"></a></span>
+<span id="cb107-4"><a aria-hidden="true" href="#cb107-4" tabindex="-1"></a>x <span class="op">=</span> np.linspace(sample.<span class="bu">min</span>(), sample.<span class="bu">max</span>(), <span class="dv">200</span>)</span>
+<span id="cb107-5"><a aria-hidden="true" href="#cb107-5" tabindex="-1"></a>y <span class="op">=</span> norm.pdf(x)</span>
+<span id="cb107-6"><a aria-hidden="true" href="#cb107-6" tabindex="-1"></a></span>
+<span id="cb107-7"><a aria-hidden="true" href="#cb107-7" tabindex="-1"></a><span class="co"># histogram by hvplot.hist</span></span>
+<span id="cb107-8"><a aria-hidden="true" href="#cb107-8" tabindex="-1"></a><span class="co">#sample.hvplot.hist(bins=50, height=350, width=550, label='histogram') * \</span></span>
+<span id="cb107-9"><a aria-hidden="true" href="#cb107-9" tabindex="-1"></a><span class="co">#hv.Curve((x, y*8500)).opts(color='red', line_dash='dashed')</span></span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="49" id="cell-90">
+<div class="sourceCode cell-code" id="cb108"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a aria-hidden="true" href="#cb108-1" tabindex="-1"></a><span class="co"># histogram by seaborn.histplot</span></span>
+<span id="cb108-2"><a aria-hidden="true" href="#cb108-2" tabindex="-1"></a><span class="co"># we shall mostly using this module for plotting histograms</span></span>
+<span id="cb108-3"><a aria-hidden="true" href="#cb108-3" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb108-4"><a aria-hidden="true" href="#cb108-4" tabindex="-1"></a>sns.histplot(sample[<span class="dv">0</span>], bins<span class="op">=</span><span class="dv">50</span>, stat<span class="op">=</span><span class="st">'density'</span>, kde<span class="op">=</span><span class="va">True</span>, label<span class="op">=</span><span class="st">'histogram'</span>)</span>
+<span id="cb108-5"><a aria-hidden="true" href="#cb108-5" tabindex="-1"></a></span>
+<span id="cb108-6"><a aria-hidden="true" href="#cb108-6" tabindex="-1"></a><span class="co">#sns.histplot(sample[0], bins=50, color='k', fill=False)</span></span>
+<span id="cb108-7"><a aria-hidden="true" href="#cb108-7" tabindex="-1"></a>plt.xlabel(<span class="st">'$X$'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb108-8"><a aria-hidden="true" href="#cb108-8" tabindex="-1"></a>plt.title(<span class="st">'Histogram'</span>, fontsize<span class="op">=</span><span class="dv">18</span>)</span>
+<span id="cb108-9"><a aria-hidden="true" href="#cb108-9" tabindex="-1"></a></span>
+<span id="cb108-10"><a aria-hidden="true" href="#cb108-10" tabindex="-1"></a><span class="co"># superimpose density of standard normal </span></span>
+<span id="cb108-11"><a aria-hidden="true" href="#cb108-11" tabindex="-1"></a>x <span class="op">=</span> np.linspace(sample.<span class="bu">min</span>(), sample.<span class="bu">max</span>(), <span class="dv">200</span>)</span>
+<span id="cb108-12"><a aria-hidden="true" href="#cb108-12" tabindex="-1"></a>y <span class="op">=</span> norm.pdf(x)</span>
+<span id="cb108-13"><a aria-hidden="true" href="#cb108-13" tabindex="-1"></a>plt.plot(x, y, <span class="st">'r--'</span>, label<span class="op">=</span><span class="st">'normal density'</span>)</span>
+<span id="cb108-14"><a aria-hidden="true" href="#cb108-14" tabindex="-1"></a>plt.legend()<span class="op">;</span></span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Seaborn histogram and density estimate" class="img-fluid figure-img" decoding="async" src="assets/figures/1-cell-59-output-1.png"/></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="48" id="cell-91">
+<div class="sourceCode cell-code" id="cb109"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb109-1"><a aria-hidden="true" href="#cb109-1" tabindex="-1"></a>sample.columns <span class="op">=</span> [<span class="st">'X'</span>]</span></code></pre></div>
+</div>
+<div class="cell" data-execution_count="49" id="cell-92">
+<div class="sourceCode cell-code" id="cb110"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a aria-hidden="true" href="#cb110-1" tabindex="-1"></a><span class="co"># histogram using built-in pandas.DataFrame method</span></span>
+<span id="cb110-2"><a aria-hidden="true" href="#cb110-2" tabindex="-1"></a>sample.plot(kind<span class="op">=</span><span class="st">'hist'</span>, bins<span class="op">=</span><span class="dv">50</span>, density<span class="op">=</span><span class="va">True</span>, histtype<span class="op">=</span><span class="st">'step'</span>)</span>
+<span id="cb110-3"><a aria-hidden="true" href="#cb110-3" tabindex="-1"></a><span class="co"># superimpose the density</span></span>
+<span id="cb110-4"><a aria-hidden="true" href="#cb110-4" tabindex="-1"></a>x <span class="op">=</span> np.linspace(sample.<span class="bu">min</span>(), sample.<span class="bu">max</span>(), <span class="dv">200</span>)</span>
+<span id="cb110-5"><a aria-hidden="true" href="#cb110-5" tabindex="-1"></a>y <span class="op">=</span> norm.pdf(x)</span>
+<span id="cb110-6"><a aria-hidden="true" href="#cb110-6" tabindex="-1"></a>plt.plot(x, y, <span class="st">'r-.'</span>, label<span class="op">=</span><span class="st">'normal density'</span>)</span>
+<span id="cb110-7"><a aria-hidden="true" href="#cb110-7" tabindex="-1"></a>plt.xlabel(<span class="st">'$X$'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb110-8"><a aria-hidden="true" href="#cb110-8" tabindex="-1"></a>plt.title(<span class="st">'Histogram'</span>, fontsize<span class="op">=</span><span class="dv">18</span>)</span>
+<span id="cb110-9"><a aria-hidden="true" href="#cb110-9" tabindex="-1"></a>plt.legend()<span class="op">;</span></span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Pandas histogram with a density curve" class="img-fluid figure-img" decoding="async" src="assets/figures/1-cell-61-output-1.png"/></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="50" id="cell-93">
+<div class="sourceCode cell-code" id="cb111"><div class="code-bar"><span>Python</span><button aria-label="Copy code" class="copy" title="Copy code" type="button"><svg aria-hidden="true" class="icon i-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><rect height="13" rx="2.7" width="13" x="8" y="8"></rect><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-8a3 3 0 0 0-3 3v8A1.5 1.5 0 0 0 4 15h1"></path></svg><svg aria-hidden="true" class="icon i-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="16"><path d="M4 13l5 5L20 6"></path></svg><span>Copy</span></button></div><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb111-1"><a aria-hidden="true" href="#cb111-1" tabindex="-1"></a><span class="co"># histogram using pyplot</span></span>
+<span id="cb111-2"><a aria-hidden="true" href="#cb111-2" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">6</span>))</span>
+<span id="cb111-3"><a aria-hidden="true" href="#cb111-3" tabindex="-1"></a>plt.hist(sample, density<span class="op">=</span><span class="va">True</span>, bins<span class="op">=</span><span class="dv">50</span>, histtype<span class="op">=</span><span class="st">'bar'</span>, rwidth<span class="op">=</span><span class="fl">0.85</span>, label<span class="op">=</span><span class="st">'histogram'</span>)</span>
+<span id="cb111-4"><a aria-hidden="true" href="#cb111-4" tabindex="-1"></a></span>
+<span id="cb111-5"><a aria-hidden="true" href="#cb111-5" tabindex="-1"></a><span class="co"># superimpose the density</span></span>
+<span id="cb111-6"><a aria-hidden="true" href="#cb111-6" tabindex="-1"></a>x <span class="op">=</span> np.linspace(sample.<span class="bu">min</span>(), sample.<span class="bu">max</span>(), <span class="dv">200</span>)</span>
+<span id="cb111-7"><a aria-hidden="true" href="#cb111-7" tabindex="-1"></a>y <span class="op">=</span> norm.pdf(x)</span>
+<span id="cb111-8"><a aria-hidden="true" href="#cb111-8" tabindex="-1"></a>plt.plot(x, y, <span class="st">'r-.'</span>, label<span class="op">=</span><span class="st">'normal density'</span>)</span>
+<span id="cb111-9"><a aria-hidden="true" href="#cb111-9" tabindex="-1"></a>plt.xlabel(<span class="st">'$X$'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb111-10"><a aria-hidden="true" href="#cb111-10" tabindex="-1"></a>plt.legend()<span class="op">;</span></span></code></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img alt="Matplotlib histogram with a density curve" class="img-fluid figure-img" decoding="async" src="assets/figures/1-cell-62-output-1.png"/></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+</div>
+ <nav class="pager" aria-label="Adjacent lectures"><a href="index.html#lectures"><span>Course</span>All lectures</a><a href="NSD_Lec02-StochCal_Summer2025.html"><span>Next</span>Stochastic Calculus</a></nav>
+ </article></main>
+ <dialog class="zoom" aria-label="Enlarged figure"><button type="button" class="iconbtn" aria-label="Close enlarged figure"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button><img alt=""></dialog>
+<footer class="foot shell"><span>Topics in Quantitative Finance</span><span>Summer 2025</span></footer>
+<dialog id="search" class="glass" aria-label="Search lectures">
+ <form class="searchline" method="dialog"><svg aria-hidden="true" class="icon i-search" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="7.55"/><path d="m16.3 16.3 4.7 4.7"/></svg><input type="search" name="query" placeholder="Search lectures, topics and code" aria-label="Search lectures, topics and code" autocomplete="off" spellcheck="false"><button type="submit" class="iconbtn" aria-label="Close search"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
+ <div class="results" aria-live="polite"></div>
+</dialog>
+<div role="status" id="toast"></div>
+</body>
+</html>
